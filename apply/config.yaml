@@ -1,0 +1,67 @@
+provider:
+  mode: "live"
+  base_url: "https://openrouter.ai/api/v1"
+  api_key_env: "OPENROUTER_API_KEY"
+  headers:
+    HTTP-Referer: "https://localhost/resume-agent"
+    X-Title: "Resume Tailoring Agent"
+
+accounts:
+  - name: acc1
+    key_env: OPENROUTER_API_KEY_1
+    base_url: "https://openrouter.ai/api/v1"
+  - name: acc2
+    key_env: OPENROUTER_API_KEY_2
+    base_url: "https://openrouter.ai/api/v1"
+  - name: acc3
+    key_env: OPENROUTER_API_KEY_3
+    base_url: "https://openrouter.ai/api/v1"
+
+agent_accounts:
+  tailor: acc1
+  summary: acc1
+  bullets: acc1
+  cover_letter: acc2
+  lite: acc1
+
+models:
+  default: "openrouter/free"
+  lite: "openrouter/free"
+  tailor: "openrouter/free"
+  summary: "openrouter/free"
+  bullets: "openrouter/free"
+  cover_letter: "openrouter/free"
+  fallback_chain:
+    - "openrouter/free"
+    - "baidu/ernie-5.5-flash-preview:free"
+    - "google/gemma-4-31b-it:free"
+    - "nvidia/nemotron-3-ultra-550b-a55b:free"
+    - "nvidia/nemotron-3.5-super-vl:free"
+    - "recursive/flint-v1.0:free"
+
+parameters:
+  temperature: 0.2
+  max_tokens: 4096
+  attempts_per_model: 1
+  backoff_base_seconds: 2
+  max_backoff_seconds: 60
+  min_interval_seconds: 1
+  max_calls_per_run: 10
+  max_run_seconds: 300
+  request_timeout_seconds: 60
+  extra_body:
+    reasoning:
+      enabled: false
+      exclude: true
+
+pipeline:
+  lite_mode: false
+  max_iterations: 1
+  target_match_score: 82
+  max_ai_likeness: 45
+  max_hallucinations: 0
+  produce_cover_letter: true
+
+paths:
+  base_resume: "../resume/SharadRathore_Resume.tex"
+  output_dir: "out"

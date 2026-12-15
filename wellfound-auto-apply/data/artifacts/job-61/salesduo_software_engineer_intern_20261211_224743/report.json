@@ -1,0 +1,699 @@
+{
+  "schema_version": "1.0",
+  "role": "Software Engineer Intern",
+  "company": "SalesDuo",
+  "status": "READY FOR HUMAN REVIEW",
+  "outcome": "APPLY",
+  "exit_code": 0,
+  "skip": false,
+  "low_match": false,
+  "blocked": false,
+  "match_score": 80,
+  "keyword_coverage": 80,
+  "covered_keywords": [
+    "postgresql",
+    "javascript",
+    "mongodb",
+    "node.js",
+    "python",
+    "docker",
+    "react",
+    "mysql",
+    "git",
+    "sql",
+    "artificial intelligence"
+  ],
+  "missing_keywords": [
+    "generative ai",
+    "express",
+    "llm"
+  ],
+  "keyword_match_details": [
+    {
+      "requirement_id": "req_001",
+      "phrase": "generative ai",
+      "importance": "unknown",
+      "weight": 0.6,
+      "match_type": "none",
+      "matched": false
+    },
+    {
+      "requirement_id": "req_002",
+      "phrase": "postgresql",
+      "importance": "unknown",
+      "weight": 0.6,
+      "match_type": "exact",
+      "matched": true
+    },
+    {
+      "requirement_id": "req_003",
+      "phrase": "javascript",
+      "importance": "unknown",
+      "weight": 0.6,
+      "match_type": "exact",
+      "matched": true
+    },
+    {
+      "requirement_id": "req_004",
+      "phrase": "mongodb",
+      "importance": "unknown",
+      "weight": 0.6,
+      "match_type": "exact",
+      "matched": true
+    },
+    {
+      "requirement_id": "req_005",
+      "phrase": "express",
+      "importance": "unknown",
+      "weight": 0.6,
+      "match_type": "none",
+      "matched": false
+    },
+    {
+      "requirement_id": "req_006",
+      "phrase": "node.js",
+      "importance": "unknown",
+      "weight": 0.6,
+      "match_type": "exact",
+      "matched": true
+    },
+    {
+      "requirement_id": "req_007",
+      "phrase": "python",
+      "importance": "unknown",
+      "weight": 0.6,
+      "match_type": "exact",
+      "matched": true
+    },
+    {
+      "requirement_id": "req_008",
+      "phrase": "docker",
+      "importance": "must_have",
+      "weight": 1.0,
+      "match_type": "exact",
+      "matched": true
+    },
+    {
+      "requirement_id": "req_009",
+      "phrase": "react",
+      "importance": "unknown",
+      "weight": 0.6,
+      "match_type": "exact",
+      "matched": true
+    },
+    {
+      "requirement_id": "req_010",
+      "phrase": "mysql",
+      "importance": "unknown",
+      "weight": 0.6,
+      "match_type": "exact",
+      "matched": true
+    },
+    {
+      "requirement_id": "req_011",
+      "phrase": "llm",
+      "importance": "unknown",
+      "weight": 0.6,
+      "match_type": "none",
+      "matched": false
+    },
+    {
+      "requirement_id": "req_012",
+      "phrase": "git",
+      "importance": "unknown",
+      "weight": 0.6,
+      "match_type": "exact",
+      "matched": true
+    },
+    {
+      "requirement_id": "req_013",
+      "phrase": "sql",
+      "importance": "unknown",
+      "weight": 0.6,
+      "match_type": "exact",
+      "matched": true
+    },
+    {
+      "requirement_id": "req_014",
+      "phrase": "artificial intelligence",
+      "importance": "unknown",
+      "weight": 0.6,
+      "match_type": "exact",
+      "matched": true
+    }
+  ],
+  "ai_likeness": 29,
+  "hallucinations": [],
+  "validation": {
+    "issues": [],
+    "blocked": false,
+    "passed": true,
+    "status": "READY FOR HUMAN REVIEW",
+    "critical_count": 0,
+    "warning_count": 0,
+    "fit_verdict": "APPLY"
+  },
+  "deterministic_metrics": {
+    "evidence_integrity": 100,
+    "unsupported_claim_count": 0,
+    "required_requirement_evidence": 100,
+    "keyword_coverage": 80,
+    "content_preservation": 100,
+    "status": "READY FOR HUMAN REVIEW",
+    "blocked": false,
+    "outcome": "APPLY",
+    "exit_code": 0,
+    "evaluation": {
+      "evidence_fit": 100.0,
+      "required_skill_coverage": 100.0,
+      "responsibility_alignment": 80.0,
+      "logistics_fit": 0.0,
+      "keyword_coverage": 80.0,
+      "exact_phrase_matches": 11,
+      "alias_matches": 0,
+      "contextual_matches": 0,
+      "weighted_score": 80.0,
+      "status": "READY FOR HUMAN REVIEW"
+    },
+    "document_quality": {
+      "files_exist": true,
+      "text_parity": true,
+      "issues": [],
+      "pdf_compiled": false
+    }
+  },
+  "model_assessment": {
+    "model_match_score": null,
+    "label": "LLM scoring disabled in zero-cost mode"
+  },
+  "sanitized_claims": [],
+  "iterations": 1,
+  "revision_notes": [],
+  "jd_analysis": {
+    "role": "Software Engineer Intern",
+    "company": "SalesDuo",
+    "seniority": "Intern",
+    "location": "Remote",
+    "must_have_skills": [
+      "docker"
+    ],
+    "nice_to_have_skills": [],
+    "responsibilities": [
+      "Build responsive user interfaces using React, JavaScript, HTML5 and CSS3",
+      "Develop and integrate APIs and backend services using Node.js, Express.js and Python",
+      "Contribute to Generative AI, LLM and RAG-based features and automations",
+      "Design and query SQL and NoSQL databases",
+      "Test, debug, document and deploy code using Git and Docker",
+      "Use AI-driven development tools such as Claude Code, and review their output carefully",
+      "Technology Stack Required",
+      "AI and Automation: Generative AI, LLM, RAG"
+    ],
+    "ats_keywords": [
+      "generative ai",
+      "postgresql",
+      "javascript",
+      "mongodb",
+      "express",
+      "node.js",
+      "python",
+      "docker",
+      "react",
+      "mysql",
+      "llm",
+      "git",
+      "sql",
+      "artificial intelligence"
+    ],
+    "tone": "formal",
+    "requirements": [
+      {
+        "requirement_id": "req_001",
+        "phrase": "generative ai",
+        "canonical_skill": "generative ai",
+        "category": "technical",
+        "importance": "unknown",
+        "evidence_type": "hands_on_project_or_work",
+        "alternatives": [],
+        "source_span": "• Contribute to Generative AI, LLM and RAG-based features and automations"
+      },
+      {
+        "requirement_id": "req_002",
+        "phrase": "postgresql",
+        "canonical_skill": "postgresql",
+        "category": "technical",
+        "importance": "unknown",
+        "evidence_type": "hands_on_project_or_work",
+        "alternatives": [
+          "postgres"
+        ],
+        "source_span": "• Databases: SQL (MySQL, PostgreSQL), NoSQL (MongoDB)"
+      },
+      {
+        "requirement_id": "req_003",
+        "phrase": "javascript",
+        "canonical_skill": "javascript",
+        "category": "technical",
+        "importance": "unknown",
+        "evidence_type": "hands_on_project_or_work",
+        "alternatives": [
+          "js"
+        ],
+        "source_span": "• Build responsive user interfaces using React, JavaScript, HTML5 and CSS3"
+      },
+      {
+        "requirement_id": "req_004",
+        "phrase": "mongodb",
+        "canonical_skill": "mongodb",
+        "category": "technical",
+        "importance": "unknown",
+        "evidence_type": "hands_on_project_or_work",
+        "alternatives": [],
+        "source_span": "• Databases: SQL (MySQL, PostgreSQL), NoSQL (MongoDB)"
+      },
+      {
+        "requirement_id": "req_005",
+        "phrase": "express",
+        "canonical_skill": "express",
+        "category": "technical",
+        "importance": "unknown",
+        "evidence_type": "hands_on_project_or_work",
+        "alternatives": [],
+        "source_span": "• Develop and integrate APIs and backend services using Node.js, Express.js and Python"
+      },
+      {
+        "requirement_id": "req_006",
+        "phrase": "node.js",
+        "canonical_skill": "node.js",
+        "category": "technical",
+        "importance": "unknown",
+        "evidence_type": "hands_on_project_or_work",
+        "alternatives": [
+          "node js",
+          "node"
+        ],
+        "source_span": "• Develop and integrate APIs and backend services using Node.js, Express.js and Python"
+      },
+      {
+        "requirement_id": "req_007",
+        "phrase": "python",
+        "canonical_skill": "python",
+        "category": "technical",
+        "importance": "unknown",
+        "evidence_type": "hands_on_project_or_work",
+        "alternatives": [],
+        "source_span": "• Develop and integrate APIs and backend services using Node.js, Express.js and Python"
+      },
+      {
+        "requirement_id": "req_008",
+        "phrase": "docker",
+        "canonical_skill": "docker",
+        "category": "technical",
+        "importance": "must_have",
+        "evidence_type": "hands_on_project_or_work",
+        "alternatives": [],
+        "source_span": "• Test, debug, document and deploy code using Git and Docker"
+      },
+      {
+        "requirement_id": "req_009",
+        "phrase": "react",
+        "canonical_skill": "react",
+        "category": "technical",
+        "importance": "unknown",
+        "evidence_type": "hands_on_project_or_work",
+        "alternatives": [],
+        "source_span": "• Build responsive user interfaces using React, JavaScript, HTML5 and CSS3"
+      },
+      {
+        "requirement_id": "req_010",
+        "phrase": "mysql",
+        "canonical_skill": "mysql",
+        "category": "technical",
+        "importance": "unknown",
+        "evidence_type": "hands_on_project_or_work",
+        "alternatives": [],
+        "source_span": "• Databases: SQL (MySQL, PostgreSQL), NoSQL (MongoDB)"
+      },
+      {
+        "requirement_id": "req_011",
+        "phrase": "llm",
+        "canonical_skill": "llm",
+        "category": "technical",
+        "importance": "unknown",
+        "evidence_type": "hands_on_project_or_work",
+        "alternatives": [],
+        "source_span": "• Contribute to Generative AI, LLM and RAG-based features and automations"
+      },
+      {
+        "requirement_id": "req_012",
+        "phrase": "git",
+        "canonical_skill": "git",
+        "category": "technical",
+        "importance": "unknown",
+        "evidence_type": "hands_on_project_or_work",
+        "alternatives": [],
+        "source_span": "• Test, debug, document and deploy code using Git and Docker"
+      },
+      {
+        "requirement_id": "req_013",
+        "phrase": "sql",
+        "canonical_skill": "sql",
+        "category": "technical",
+        "importance": "unknown",
+        "evidence_type": "hands_on_project_or_work",
+        "alternatives": [],
+        "source_span": "• Design and query SQL and NoSQL databases"
+      },
+      {
+        "requirement_id": "req_014",
+        "phrase": "artificial intelligence",
+        "canonical_skill": "artificial intelligence",
+        "category": "technical",
+        "importance": "unknown",
+        "evidence_type": "hands_on_project_or_work",
+        "alternatives": [
+          "ai"
+        ],
+        "source_span": "SalesDuo is a fast-growing, full-service Amazon agency that combines ex-Amazon talent with proprietary AI-powered tools to drive predictable, scalable growth for 300+ global brands."
+      }
+    ],
+    "source": "deterministic",
+    "domain": "software",
+    "blockers": [],
+    "critical_blocker_count": 0
+  },
+  "fit_gate": {
+    "verdict": "APPLY",
+    "reasons": [],
+    "blockers": [],
+    "unsatisfied_critical": [],
+    "missing_must": [],
+    "missing_preferred": [],
+    "scores": {
+      "must_total": 1,
+      "must_evidenced": 1,
+      "must_strong": 1,
+      "must_strength_percent": 100,
+      "must_evidence_percent": 100,
+      "preferred_total": 0,
+      "preferred_strong": 0
+    },
+    "source": "deterministic"
+  },
+  "evidence_map": {
+    "requirements": [
+      {
+        "requirement_id": "req_001",
+        "phrase": "generative ai",
+        "importance": "unknown",
+        "category": "technical",
+        "strength": 0.0,
+        "tier": "D",
+        "match_type": "none",
+        "fact_ids": [],
+        "evidence": ""
+      },
+      {
+        "requirement_id": "req_002",
+        "phrase": "postgresql",
+        "importance": "unknown",
+        "category": "technical",
+        "strength": 1.0,
+        "tier": "A",
+        "match_type": "exact",
+        "fact_ids": [
+          "skills"
+        ],
+        "evidence": "Languages: JavaScript, TypeScript, Python, Java, SQL, Backend: Node.js, Express.js, REST APIs, JWT, Redis, Elasticsearch, Frontend: React.js, Redux Toolkit, Zustand, Tailwind CSS, "
+      },
+      {
+        "requirement_id": "req_003",
+        "phrase": "javascript",
+        "importance": "unknown",
+        "category": "technical",
+        "strength": 1.0,
+        "tier": "A",
+        "match_type": "exact",
+        "fact_ids": [
+          "proj2_head",
+          "skills"
+        ],
+        "evidence": "DragUI JavaScript, React, npm, dnd-kit"
+      },
+      {
+        "requirement_id": "req_004",
+        "phrase": "mongodb",
+        "importance": "unknown",
+        "category": "technical",
+        "strength": 1.0,
+        "tier": "A",
+        "match_type": "exact",
+        "fact_ids": [
+          "exp1_b1",
+          "skills"
+        ],
+        "evidence": "Implemented geospatial filtering services with PostGIS and MongoDB, enabling proximity-based queries with sub-100ms latency for location-aware features."
+      },
+      {
+        "requirement_id": "req_005",
+        "phrase": "express",
+        "importance": "unknown",
+        "category": "technical",
+        "strength": 0.0,
+        "tier": "D",
+        "match_type": "none",
+        "fact_ids": [],
+        "evidence": ""
+      },
+      {
+        "requirement_id": "req_006",
+        "phrase": "node.js",
+        "importance": "unknown",
+        "category": "technical",
+        "strength": 1.0,
+        "tier": "A",
+        "match_type": "exact",
+        "fact_ids": [
+          "exp0_b2",
+          "proj1_head",
+          "skills"
+        ],
+        "evidence": "Built modular REST APIs with Express.js and Node.js, implementing pagination, filtering, and caching strategies to handle high-volume admin workflows."
+      },
+      {
+        "requirement_id": "req_007",
+        "phrase": "python",
+        "importance": "unknown",
+        "category": "technical",
+        "strength": 1.0,
+        "tier": "A",
+        "match_type": "exact",
+        "fact_ids": [
+          "skills"
+        ],
+        "evidence": "Languages: JavaScript, TypeScript, Python, Java, SQL, Backend: Node.js, Express.js, REST APIs, JWT, Redis, Elasticsearch, Frontend: React.js, Redux Toolkit, Zustand, Tailwind CSS, "
+      },
+      {
+        "requirement_id": "req_008",
+        "phrase": "docker",
+        "importance": "must",
+        "category": "technical",
+        "strength": 1.0,
+        "tier": "A",
+        "match_type": "exact",
+        "fact_ids": [
+          "proj0_head",
+          "skills"
+        ],
+        "evidence": "Starkk.shop MERN, Redis, Elasticsearch, Docker, Razorpay"
+      },
+      {
+        "requirement_id": "req_009",
+        "phrase": "react",
+        "importance": "unknown",
+        "category": "technical",
+        "strength": 1.0,
+        "tier": "A",
+        "match_type": "exact",
+        "fact_ids": [
+          "exp2_b0",
+          "proj1_b0",
+          "proj1_head",
+          "proj2_head"
+        ],
+        "evidence": "Optimized React virtualized rendering for 4,000+ record dashboards using react-window, reducing initial load time from 2.1s to 0.4s and eliminating frame drops."
+      },
+      {
+        "requirement_id": "req_010",
+        "phrase": "mysql",
+        "importance": "unknown",
+        "category": "technical",
+        "strength": 1.0,
+        "tier": "A",
+        "match_type": "exact",
+        "fact_ids": [
+          "skills"
+        ],
+        "evidence": "Languages: JavaScript, TypeScript, Python, Java, SQL, Backend: Node.js, Express.js, REST APIs, JWT, Redis, Elasticsearch, Frontend: React.js, Redux Toolkit, Zustand, Tailwind CSS, "
+      },
+      {
+        "requirement_id": "req_011",
+        "phrase": "llm",
+        "importance": "unknown",
+        "category": "technical",
+        "strength": 0.0,
+        "tier": "D",
+        "match_type": "none",
+        "fact_ids": [],
+        "evidence": ""
+      },
+      {
+        "requirement_id": "req_012",
+        "phrase": "git",
+        "importance": "unknown",
+        "category": "technical",
+        "strength": 1.0,
+        "tier": "A",
+        "match_type": "exact",
+        "fact_ids": [
+          "skills"
+        ],
+        "evidence": "Languages: JavaScript, TypeScript, Python, Java, SQL, Backend: Node.js, Express.js, REST APIs, JWT, Redis, Elasticsearch, Frontend: React.js, Redux Toolkit, Zustand, Tailwind CSS, "
+      },
+      {
+        "requirement_id": "req_013",
+        "phrase": "sql",
+        "importance": "unknown",
+        "category": "technical",
+        "strength": 1.0,
+        "tier": "A",
+        "match_type": "exact",
+        "fact_ids": [
+          "skills"
+        ],
+        "evidence": "Languages: JavaScript, TypeScript, Python, Java, SQL, Backend: Node.js, Express.js, REST APIs, JWT, Redis, Elasticsearch, Frontend: React.js, Redux Toolkit, Zustand, Tailwind CSS, "
+      },
+      {
+        "requirement_id": "req_014",
+        "phrase": "artificial intelligence",
+        "importance": "unknown",
+        "category": "technical",
+        "strength": 1.0,
+        "tier": "B",
+        "match_type": "exact",
+        "fact_ids": [
+          "edu0",
+          "ach_b2",
+          "proj1_b0",
+          "proj1_b2",
+          "proj1_head"
+        ],
+        "evidence": "ITM University Gwalior, Madhya Pradesh Bachelor of Engineering in Artificial Intelligence and Machine Learning Aug 2023 -- Jul 2027"
+      }
+    ],
+    "must_total": 1,
+    "must_evidenced": 1,
+    "must_strong": 1,
+    "preferred_total": 0,
+    "preferred_evidenced": 0,
+    "preferred_strong": 0,
+    "source": "deterministic"
+  },
+  "strategy": {
+    "focus_terms": [
+      "docker",
+      "artificial intelligence",
+      "git",
+      "javascript",
+      "mongodb",
+      "mysql",
+      "node.js",
+      "postgresql"
+    ],
+    "summary_focus": [
+      "docker",
+      "artificial intelligence",
+      "git"
+    ],
+    "target_ids": [
+      "proj1_b0",
+      "exp0_b2",
+      "exp1_b1",
+      "exp2_b0",
+      "proj1_b2",
+      "ach_b0",
+      "ach_b1",
+      "ach_b2"
+    ],
+    "selected_achievements": [
+      "ach_b0",
+      "ach_b1",
+      "ach_b2",
+      "ach_b3",
+      "ach_b4"
+    ],
+    "skills": [
+      {
+        "category": "Languages",
+        "items": [
+          "JavaScript",
+          "TypeScript",
+          "Python",
+          "Java",
+          "SQL"
+        ]
+      },
+      {
+        "category": "Backend",
+        "items": [
+          "Node.js",
+          "Express.js",
+          "REST APIs",
+          "JWT",
+          "Redis",
+          "Elasticsearch"
+        ]
+      },
+      {
+        "category": "Frontend",
+        "items": [
+          "React.js",
+          "Redux Toolkit",
+          "Zustand",
+          "Tailwind CSS"
+        ]
+      },
+      {
+        "category": "Databases",
+        "items": [
+          "MongoDB",
+          "PostgreSQL",
+          "MySQL"
+        ]
+      },
+      {
+        "category": "Infrastructure",
+        "items": [
+          "Docker",
+          "Git",
+          "AWS (EC2, S3, Lambda)",
+          "Linux",
+          "CI/CD"
+        ]
+      }
+    ],
+    "missing_must": [],
+    "missing_preferred": [],
+    "avoid_claims": [],
+    "revision_notes": [
+      "Add ATS keyword truthfully if supported by base facts: generative ai",
+      "Add ATS keyword truthfully if supported by base facts: express",
+      "Add ATS keyword truthfully if supported by base facts: llm"
+    ],
+    "role": "Software Engineer Intern",
+    "source": "deterministic"
+  },
+  "verdict": "APPLY",
+  "llm_mode": "mock",
+  "degraded_roles": [],
+  "estimated_api_cost_usd": 0.0
+}

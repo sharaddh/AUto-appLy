@@ -1,0 +1,44 @@
+{
+  "name": "Your Name",
+  "headline": "Aspiring Software Engineer | Fresher / Intern",
+  "email": "you@example.com",
+  "phone": "",
+  "location": "India",
+  "workAuthorization": "Authorized to work in India",
+  "willingToRelocate": true,
+  "remoteOnly": false,
+  "yearsOfExperience": 0,
+  "education": [
+    {
+      "institution": "Your University",
+      "degree": "B.Tech / B.E.",
+      "field": "Computer Science",
+      "startYear": 2021,
+      "endYear": 2025,
+      "grade": ""
+    }
+  ],
+  "skills": ["JavaScript", "TypeScript", "React", "Node.js", "HTML", "CSS", "SQL", "Git"],
+  "projects": [
+    {
+      "name": "Project Name",
+      "description": "Brief truthful description of what you built and your role.",
+      "technologies": ["React", "Node.js"],
+      "url": ""
+    }
+  ],
+  "experience": [],
+  "links": {
+    "linkedin": "",
+    "github": "",
+    "portfolio": ""
+  },
+  "summary": "Motivated computer science graduate seeking internship or entry-level software engineering opportunities. Hands-on experience building web applications through academic and personal projects.",
+  "defaultApplicationAnswers": {
+    "noticePeriod": "Immediately",
+    "currentCtc": "N/A",
+    "expectedCtc": "As per company standards",
+    "whyInterested": "I am excited about the role because it aligns with my skills and interest in building real-world products."
+  },
+  "sensitiveQuestionPolicy": "flag_for_human"
+}

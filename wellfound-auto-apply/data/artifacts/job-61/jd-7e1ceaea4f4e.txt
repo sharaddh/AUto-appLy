@@ -1,0 +1,31 @@
+About SalesDuo
+SalesDuo is a fast-growing, full-service Amazon agency that combines ex-Amazon talent with proprietary AI-powered tools to drive predictable, scalable growth for 300+ global brands. With a 300% growth trajectory over the past two years, we operate at the intersection of data, technology, and eCommerce — and we move fast.
+Learn more: www.salesduo.com
+
+About the Role
+We are looking for a Software Engineer Intern to help build and improve AI-powered tools and web applications. You will work across the frontend, backend, databases and automation alongside our engineering team.
+Duration: 3 months
+Location: Remote
+Its a full-time paid internship
+
+Key Responsibilities
+• Build responsive user interfaces using React, JavaScript, HTML5 and CSS3
+• Develop and integrate APIs and backend services using Node.js, Express.js and Python
+• Contribute to Generative AI, LLM and RAG-based features and automations
+• Design and query SQL and NoSQL databases
+• Test, debug, document and deploy code using Git and Docker
+• Use AI-driven development tools such as Claude Code, and review their output carefully
+
+Technology Stack Required
+• AI and Automation: Generative AI, LLM, RAG
+• Frontend: React, HTML5, CSS3, JavaScript, Responsive Design
+• Backend: Node.js, Python, Express.js
+• Databases: SQL (MySQL, PostgreSQL), NoSQL (MongoDB)
+• DevOps and Cloud: Docker, experience with any cloud service
+• Other: APIs, task/job queue management, Git and version control, AI-driven development (Claude Code)
+
+Eligibility
+• 3–6 months of previous internship work experience
+• Good problem-solving and communication skills
+• Ability to work independently and collaborate in a remote team
+• Available full-time for the 3-month internship

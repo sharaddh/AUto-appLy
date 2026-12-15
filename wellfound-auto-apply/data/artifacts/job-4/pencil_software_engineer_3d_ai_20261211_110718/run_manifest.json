@@ -1,0 +1,110 @@
+{
+  "run_id": "pencil_software_engineer_3d_ai_1796967438",
+  "started_at": "2026-12-11T05:37:18.719257+00:00",
+  "input_hashes": {
+    "jd_text_sha256": "898a2133795f35a68dde6945d851c3a90e9fb59009382f144d5f11c3b0e9b9c2",
+    "base_resume_sha256": "87fa405e15b2b7e5f5ced192ff2508550f8191d27265c4afa06866cdb5516f5b",
+    "base_resume_path": "D:\\resume\\SharadRathore_Resume.tex"
+  },
+  "config_version": "a02bec99afa459863b73d50629abc038b49b30dd6c6f41ef04a4dac8f368a00e",
+  "prompt_version": "77ed22a3e97bbd64cf0347b09fd6f80ebfa9e73491c61094322bdd06c9f8b401",
+  "code_version": "1b5653aeeb66a3aebc1522be7d47a3a0362ee015ce6cc13c2f0ec3168dfdf148",
+  "models": {
+    "lite": "mock/fixture-v1",
+    "summary": "mock/fixture-v1",
+    "bullets": "mock/fixture-v1",
+    "tailor": "mock/fixture-v1",
+    "cover_letter": "mock/fixture-v1"
+  },
+  "timings": {
+    "started_at": "2026-12-11T05:37:18.719257+00:00",
+    "finished_at": "2026-12-11T05:37:19.111735+00:00",
+    "duration_seconds": 0.392
+  },
+  "validation_outcome": "READY FOR HUMAN REVIEW",
+  "llm_calls": {
+    "total": 5,
+    "by_category": {
+      "success": 5
+    },
+    "by_model": {
+      "mock/fixture-v1": 5
+    },
+    "by_account": {
+      "mock": 5
+    },
+    "calls": [
+      {
+        "role": "summary",
+        "model": "mock/fixture-v1",
+        "account": "mock",
+        "attempt": 1,
+        "category": "success",
+        "latency_ms": 0,
+        "ts": 1796967438.7551265,
+        "estimated_cost_usd": 0.0
+      },
+      {
+        "role": "bullets",
+        "model": "mock/fixture-v1",
+        "account": "mock",
+        "attempt": 1,
+        "category": "success",
+        "latency_ms": 0,
+        "ts": 1796967438.756128,
+        "estimated_cost_usd": 0.0
+      },
+      {
+        "role": "summary",
+        "model": "mock/fixture-v1",
+        "account": "mock",
+        "attempt": 1,
+        "category": "success",
+        "latency_ms": 0,
+        "ts": 1796967438.7646437,
+        "estimated_cost_usd": 0.0
+      },
+      {
+        "role": "bullets",
+        "model": "mock/fixture-v1",
+        "account": "mock",
+        "attempt": 1,
+        "category": "success",
+        "latency_ms": 0,
+        "ts": 1796967438.765647,
+        "estimated_cost_usd": 0.0
+      },
+      {
+        "role": "cover_letter",
+        "model": "mock/fixture-v1",
+        "account": "mock",
+        "attempt": 1,
+        "category": "success",
+        "latency_ms": 0,
+        "ts": 1796967438.7801917,
+        "estimated_cost_usd": 0.0
+      }
+    ],
+    "estimated_cost_usd": 0.0,
+    "billing": "mock"
+  },
+  "mode": "mock",
+  "billing": "mock",
+  "estimated_api_cost_usd": 0.0,
+  "free_models": {
+    "default": "openrouter/free",
+    "router": "openrouter/free",
+    "fallback_chain": [
+      "openrouter/free",
+      "baidu/ernie-5.5-flash-preview:free",
+      "google/gemma-4-31b-it:free",
+      "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "nvidia/nemotron-3.5-super-vl:free",
+      "recursive/flint-v1.0:free"
+    ],
+    "all_free": true,
+    "estimated_cost_usd": 0.0
+  },
+  "degraded_roles": [],
+  "fit_verdict": "STRETCH"
+}

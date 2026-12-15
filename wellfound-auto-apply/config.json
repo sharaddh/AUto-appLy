@@ -1,0 +1,112 @@
+{
+    "jobTitles":  [
+                      "software engineer intern",
+                      "frontend developer intern",
+                      "full stack developer intern",
+                      "junior software engineer",
+                      "junior frontend developer",
+                      "junior backend developer",
+                      "web developer fresher",
+                      "machine learning intern",
+                      "AI engineer intern",
+                      "data engineer intern",
+                      "devops intern",
+                      "qa automation intern",
+                      "mobile developer intern",
+                      "backend engineer",
+                      "frontend engineer",
+                      "full stack engineer",
+                      "software engineer",
+                      "applied AI engineer",
+                      "systems engineer intern"
+                  ],
+    "locations":  [
+                      "India",
+                      "Bangalore",
+                      "Remote"
+                  ],
+    "remotePreference":  "any",
+    "experienceLevel":  "internship_or_fresher",
+    "skills":  [
+                   "JavaScript",
+                   "TypeScript",
+                   "React",
+                   "Node.js",
+                   "HTML",
+                   "CSS",
+                   "SQL",
+                   "Git",
+                   "REST APIs",
+                   "Python"
+               ],
+    "minimumSalary":  0,
+    "minimumMatchScore":  60,
+    "dailyApplicationLimit":  5,
+    "search":  {
+                   "maxPagesPerRun":  3,
+                   "resultsPerPage":  20,
+                   "delayMinMs":  2500,
+                   "delayMaxMs":  6000,
+                   "pageLoadTimeoutMs":  30000
+               },
+    "application":  {
+                        "mode":  "assisted",
+                        "autoSubmit":  false,
+                        "requireManualConfirmation":  true,
+                        "pauseBeforeSubmitMs":  1500,
+                        "maxApplicationsPerRun":  3,
+                        "dailyLimit":  5
+                    },
+    "browser":  {
+                    "headless":  false,
+                    "slowMoMs":  150,
+                    "userDataDir":  "./profiles/wellfound",
+                    "channel":  "chrome"
+                },
+    "llm":  {
+                "enabled":  false,
+                "provider":  "openai-compatible",
+                "baseUrl":  "https://api.openai.com/v1",
+                "model":  "gpt-4o-mini",
+                "apiKeyEnv":  "OPENAI_API_KEY",
+                "maxTokens":  400
+            },
+    "dashboard":  {
+                      "port":  3141
+                  },
+    "whatsapp":  {
+                      "enabled":  false,
+                      "mode":  "mock",
+                      "port":  3142,
+                      "apiTokenEnv":  "WHATSAPP_API_TOKEN",
+                      "knowledgePath":  "./data/whatsapp-knowledge.json",
+                      "userDataDir":  "./profiles/whatsapp",
+                      "maxRetries":  3
+                  },
+        "controllerBridge":  {
+        "enabled":  true,
+        "controllerBaseUrl":  "http://127.0.0.1:4310",
+        "port":  3143,
+        "tokenEnv":  "CONTROLLER_BRIDGE_TOKEN",
+        "flushIntervalMs":  5000
+    },
+    "candidate":  {
+                      "profilePath":  "./data/candidate-profile.json",
+                      "resumePath":  "./resumes/resume.pdf"
+                  },
+    "platform":  {
+                     "baseUrl":  "https://wellfound.com",
+                     "jobsUrl":  "https://wellfound.com/jobs"
+                 },
+    "resumePipeline":  {
+                           "enabled":  true,
+                           "dir":  "D:/apply",
+                           "python":  "python",
+                           "mode":  "mock",
+                           "timeoutMs":  300000,
+                           "artifactsDir":  "./data/artifacts",
+                           "useLatestGeneratedPdfForApply":  true,
+                           "resumeLibraryDir":  "D:/resume",
+                           "reuseMinScore":  0.55
+                       }
+}

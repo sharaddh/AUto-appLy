@@ -1,0 +1,14 @@
+node_modules/
+.env
+.DS_Store
+*.log
+data/wellfound.sqlite
+data/wellfound.sqlite-shm
+data/wellfound.sqlite-wal
+data/candidate-profile.json
+profiles/
+logs/
+resumes/*.pdf
+playwright-report/
+test-results/
+tmp/

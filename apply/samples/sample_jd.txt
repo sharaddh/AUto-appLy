@@ -1,0 +1,40 @@
+🚀 **WE ARE HIRING | AI/ML Engineer – Healthcare & Medical Imaging**
+
+We are looking for talented AI/ML professionals to design, develop and implement advanced AI solutions for healthcare and medical imaging applications.
+
+📍 **Location:** Bangalore  
+💰 **Budget:** ₹62,000 per month  
+💼 **Role:** AI/ML Engineer  
+🎯 **Experience:** Relevant AI/ML experience required
+
+### 🔑 Key Skills & Experience Required
+
+✅ Strong experience in **Artificial Intelligence, Machine Learning and Deep Learning**  
+✅ Proficiency in **Python** and AI/ML frameworks such as TensorFlow, PyTorch or Keras  
+✅ Experience developing and implementing ML/DL algorithms  
+✅ Knowledge of **medical imaging, image processing and computer vision**  
+✅ Experience working with healthcare applications or medical imaging data will be preferred  
+✅ Strong understanding of model development, testing, debugging and validation  
+✅ Experience in system analysis, gap analysis and technical documentation  
+✅ Ability to troubleshoot production applications and resolve technical issues
+
+### 💼 Key Responsibilities
+- Design, develop and enhance AI/ML/DL algorithms for healthcare and medical imaging.
+- Define system scope, objectives and technical requirements.
+- Analyze business processes and recommend system improvements.
+- Perform gap analysis between existing functionality and new requirements.
+- Develop and maintain testing, debugging and system documentation.
+- Monitor production applications and diagnose technical issues.
+- Collaborate with business partners and technical teams.
+- Provide project updates, technical documentation and user training.
+
+🎯 **Preferred Candidate Profile:** AI/ML professionals with hands-on algorithm development experience and a strong interest in healthcare technology and medical imaging.
+
+📩 Interested candidates can share their updated CV at:  
+ashishs@eteaminc.com
+
+📲 Contact: 8839127423
+
+Please share this opportunity with relevant candidates in your network.
+
+#Hiring #AIJobs #MachineLearning #DeepLearning #AIEngineer #MedicalImaging #HealthcareAI #ComputerVision #Python #TensorFlow #PyTorch #BangaloreJobs #ITJobs #Recruitment
