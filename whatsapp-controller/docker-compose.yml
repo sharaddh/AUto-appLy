@@ -1,0 +1,41 @@
+# WAHA Core (self-hosted WhatsApp transport) for the WhatsApp Controller.
+# The controller itself runs on the host (Node), per TRD: WAHA runs in Docker,
+# controller runs locally, SQLite is local, no public ingress.
+#
+# Pinned image (never `latest`): dated Core tag verified 2026-12-11.
+# Start:  docker compose up -d
+# Stop:   docker compose down        (sessions/ volume data is kept)
+# Dashboard (pair QR here): http://127.0.0.1:3000/dashboard
+services:
+  waha:
+    image: devlikeapro/waha:latest-2026.11.1@sha256:10269d02a020472ca6ed6d58a3a7c3a67cae6a551bb45ebdfe3492077121feaf
+    container_name: whatsapp-controller-waha
+    restart: unless-stopped
+    ports:
+      # Localhost only. NEVER bind 0.0.0.0 or expose WAHA publicly.
+      - "127.0.0.1:3000:3000"
+    env_file:
+      - .env
+    environment:
+      TZ: ${TIMEZONE:-Asia/Kolkata}
+      WAHA_PRINT_QR: "False"
+      # Explicit overrides: the shared .env sets PORT=4310 for the CONTROLLER,
+      # and WAHA adopts PORT in preference to WHATSAPP_API_PORT (verified
+      # live 2026-12-11), which would break the Docker port publish below.
+      PORT: "3000"
+      WHATSAPP_API_PORT: "3000"
+      WHATSAPP_API_HOSTNAME: "0.0.0.0"
+    volumes:
+      # Persistent WAHA session (QR pairing) data. Gitignored; back it up with the DB.
+      - ./sessions:/app/.sessions
+    extra_hosts:
+      # Lets WAHA reach the host-run controller webhook on Windows/Linux.
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - node -e "fetch('http://127.0.0.1:3000/ping').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s

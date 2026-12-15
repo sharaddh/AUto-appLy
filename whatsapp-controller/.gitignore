@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+data/
+sessions/
+backups/
+logs/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.log
