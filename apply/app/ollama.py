@@ -37,11 +37,13 @@ class OllamaClient:
         start = time.monotonic()
         if start >= self.deadline or len(self.calls) >= self.max_calls:
             raise CallBudgetExhausted("Local inference budget exhausted")
+        if role == "bullets":
+            system += "\nReturn at most two concise evidence-backed proposals. No extra keys or commentary."
         payload = {
             "model": self.model, "stream": False,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
             "options": {"temperature": 0.1 if temperature is None else temperature,
-                        "num_ctx": 8192, "num_predict": 1024, "seed": 42},
+                        "num_ctx": 8192, "num_predict": 640, "seed": 42},
         }
         if structured:
             payload["format"] = "json"

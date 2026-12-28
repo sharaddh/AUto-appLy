@@ -147,6 +147,10 @@ def main() -> int:
         cfg.setdefault("provider", {})["mode"] = "ollama"
     if args.live:
         cfg.setdefault("provider", {})["mode"] = "live"
+    if cfg.get("provider", {}).get("mode") == "ollama":
+        # Leave time for validation and the cover letter on a CPU-only machine.
+        settings = cfg.setdefault("pipeline", {})
+        settings["max_iterations"] = int(settings.get("ollama_revisions", 0))
     if args.out:
         cfg.setdefault("paths", {})["output_dir"] = args.out
     if args.no_cover_letter:

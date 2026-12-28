@@ -22,6 +22,7 @@ p.add_argument('--role')
 p.add_argument('--out')
 p.add_argument('--mock', action='store_true')
 p.add_argument('--live', action='store_true')
+p.add_argument('--ollama', action='store_true')
 args = p.parse_args()
 jd = open(args.jd, encoding='utf-8').read()
 jd_hash = hashlib.sha256(jd.encode('utf-8')).hexdigest()
@@ -123,4 +124,17 @@ test('cache isolates modes, job identity and failed reruns', async () => {
   const failed = await runResumePipelineForJob({ job, config, rootDir, force: true });
   assert.equal(failed.ok, false);
   assert.equal(failed.paths, null);
+});
+
+test('local inference uses its own CLI switch and cache', async () => {
+  const rootDir = tmpDir();
+  const main = writeFakePipeline(path.join(rootDir, 'apply'));
+  fs.writeFileSync(main, fs.readFileSync(main, 'utf8').replace('args = p.parse_args()',
+    'args = p.parse_args()\nassert args.ollama and not args.mock and not args.live'));
+  const config = { resumePipeline: { dir: 'apply', mode: 'ollama' } };
+  const job = { id: 3, title: 'Engineer', company: 'Three', description: 'Systems' };
+  const result = await runResumePipelineForJob({ job, config, rootDir });
+  assert.equal(result.ok, true);
+  assert.equal(result.mode, 'ollama');
+  await assert.rejects(runResumePipelineForJob({ job, config, rootDir, mode: 'unknown' }), /Unsupported/);
 });

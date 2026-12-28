@@ -35,6 +35,8 @@ Ollama mode uses the installed `llama3.2:3b` model on `127.0.0.1:11434`. It does
 (cd apply && .venv/bin/python main.py --ollama --jd samples/sample_jd.txt --out data/review)
 ```
 
+Local inference uses one generation pass by default to fit the CPU time budget. Set `pipeline.ollama_revisions` in `apply/config.yaml` to allow extra revision passes. Validation and sanitization run even when revisions are disabled.
+
 The pipeline returns 0 for APPLY, 3 for SKIP, 5 for STRETCH and 6 for a blocked draft. Review the report, the submitted facts, and every generated document. The manifest records model calls and any fallback roles. PDF output requires a working LaTeX installation with the template's fonts and packages. The compiler can be on PATH or beside the virtual environment's Python executable.
 
 Set `APPLY_MODE=ollama` in the Wellfound client's private `.env` to use local AI for generation. An explicit `--mode` overrides this preference. To explore listings without submitting, run the following in `wellfound-auto-apply/`.

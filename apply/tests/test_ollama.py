@@ -40,3 +40,12 @@ def test_truncation_is_recoverable_and_outage_is_explicit():
         response.status = 503
         with pytest.raises(ProviderError):
             client().text("summary", "format", "facts")
+
+
+def test_local_deadline_degrades_without_starting_another_request():
+    with patch("app.ollama.HTTPConnection") as http:
+        model = client()
+        model.deadline = 0
+        with pytest.raises(CallBudgetExhausted):
+            model.json("bullets", "format", "facts")
+        http.assert_not_called()
