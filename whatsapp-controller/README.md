@@ -72,14 +72,14 @@ employer reply/shortlist/interview **only with verified evidence** (otherwise la
 Wellfound (existing app)                WhatsApp Controller (this project)          WAHA (Docker, pinned)
   discovery/fit/prep/submit  ──events──►  Event API ─► SQLite ─► notifications ──REST──►  WAHA session
   dashboard read API (GET)   ◄──reads──   approvals/Q&A/commands/reports                │ QR paired sender
-  bridge submit (proposed)   ◄──action─   allowlist, gates, audit, queue               └──webhook (HMAC)──► commands
+  bridge submit (opt-in)   ◄──action─   allowlist, gates, audit, queue               └──webhook (HMAC)──► commands
 ```
 
 Wellfound integration modes (`WELLFOUND_MODE`):
 
 - `dashboard` **(default, works today)** — read-only revalidation via Wellfound's existing
   localhost dashboard API. `APPROVE` audits + revalidates, then honestly reports
-  "submit bridge not configured" until the bridge in `docs/WELLFOUND_BRIDGE.md` is approved/built.
+  "submit bridge not configured" in this mode.
 - `http` — versioned bridge API (`GET /api/v1/applications/:id`, `POST …/submit`,
   `POST /api/v1/candidate-answers`). Controller side is complete and contract-tested.
 - `stub` — in-memory synthetic Wellfound for tests/offline demo. **Never submits real applications.**
@@ -88,8 +88,7 @@ Phase 1 events (implemented): when Wellfound’s `controllerBridge` is enabled, 
 `job.assessed` events (verdict/fit score/JD hash/resume verification — SKIP and blocked/failed
 represented accurately) via a durable outbox to `POST /api/v1/events/wellfound`, so discovery→
 assessment outcomes appear here as WhatsApp notifications and in reports without manual polling.
-See `D:\wellfound-auto-apply\docs\controller-bridge.md` to enable; submission actions remain disabled
-until the Phase 3 bridge.
+See [the bridge guide](docs/WELLFOUND_BRIDGE.md) for Linux startup and per-application approvals.
 
 ## Configuration
 
@@ -180,8 +179,7 @@ Endpoints: `GET /health`, `GET /ready`, `GET /api/v1/status` (Bearer),
 
 1. **Live QR pairing + two-way WhatsApp exchange are pending your phone** — WAHA boot, pinned image,
    session creation and webhook config are verified live; scanning the QR needs the WAHA sender number.
-2. **Real submission needs the Wellfound bridge** (`docs/WELLFOUND_BRIDGE.md`, your approval required).
-   Until then approvals fail closed after audit — by design, not by omission.
+2. **Real submission requires an active browser review** and [explicit opt-in](docs/WELLFOUND_BRIDGE.md).
 3. **Employer reply/shortlist/interview alerts** fire only when Wellfound provides verified evidence;
    Wellfound currently has no verified inbox signal, so this stays honestly `unverified_signal`/absent.
 4. WAHA is an **unofficial** WhatsApp Web integration — WhatsApp may restrict accounts or change protocol.

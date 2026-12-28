@@ -19,9 +19,10 @@ function resolvePythonCommand(config) {
 
 function normalizeMode(mode) {
   const m = String(mode || 'mock').toLowerCase();
+  if (m === 'ollama') return 'ollama';
   if (m === 'mock' || m === 'offline') return 'mock';
   if (m === 'live' || m === 'live_free' || m === 'live-free') return 'live';
-  return 'mock';
+  throw new Error('Unsupported resume mode: ' + mode);
 }
 
 function parseOutputDir(stdout, stderr) {
@@ -289,6 +290,7 @@ export async function runResumePipelineForJob({
   ];
   // Preserve free/offline/mock safety by default.
   if (resolvedMode === 'mock') args.push('--mock');
+  if (resolvedMode === 'ollama') args.push('--ollama');
   if (resolvedMode === 'live') args.push('--live');
 
   const startedAt = Date.now();

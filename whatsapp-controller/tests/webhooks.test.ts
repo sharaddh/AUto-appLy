@@ -31,6 +31,14 @@ describe('HTTP endpoints', () => {
     expect(r.json()).toMatchObject({ ready: true, waha: 'WORKING' });
   });
 
+  it('keeps health live while an unpaired gateway fails readiness', async () => {
+    ctx.waha.sessionStatus = 'SCAN_QR_CODE';
+    const r = await ctx.app.inject({ method: 'GET', url: '/ready' });
+    expect(r.statusCode).toBe(503);
+    expect(r.json()).toMatchObject({ ready: false, db: 'ok', bridge: true });
+    expect((await ctx.app.inject({ method: 'GET', url: '/health' })).statusCode).toBe(200);
+  });
+
   it('GET /api/v1/status requires the API key', async () => {
     const noKey = await ctx.app.inject({ method: 'GET', url: '/api/v1/status' });
     expect(noKey.statusCode).toBe(401);

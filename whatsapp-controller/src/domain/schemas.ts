@@ -129,6 +129,7 @@ export const SubmitResultSchema = z.object({
 export type SubmitResult = z.infer<typeof SubmitResultSchema>;
 
 export type SubmitRequest = {
+  reviewId?: string;
   applicationId: string;
   approvedBy: string;
   approvedAt: string;

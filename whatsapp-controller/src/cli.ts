@@ -100,7 +100,12 @@ async function cmdDoctor(): Promise<number> {
     } else {
       add('WAHA session probe', false, `unexpected HTTP ${probe.sessionHttpStatus ?? 'none'} — check: docker compose logs waha`, true);
     }
-    if (probe.sessionStatus === 'SCAN_QR_CODE') add('WAHA QR pairing', false, 'open http://127.0.0.1:3000/dashboard and scan QR with the WAHA sender number');
+    if (probe.sessionStatus && probe.sessionStatus !== 'WORKING') {
+      add('WAHA paired session', false,
+        probe.sessionStatus === 'SCAN_QR_CODE'
+          ? 'Open http://127.0.0.1:3000/dashboard and pair the sender phone.'
+          : 'Run npm run waha:setup to restart the session and pair the sender phone.', true);
+    }
     // Dashboard credentials are separate from API auth — flag divergence risk without printing values.
     const dashPw = process.env.WAHA_DASHBOARD_PASSWORD ?? '';
     add(
@@ -113,7 +118,7 @@ async function cmdDoctor(): Promise<number> {
 
     const wellfound = createWellfoundAdapter({ mode: config.wellfoundMode, baseUrl: config.wellfoundBaseUrl, apiKey: config.wellfoundApiKey });
     const wfOk = await wellfound.ping().catch(() => false);
-    add(`Wellfound (${config.wellfoundMode}) reachable`, wfOk, wfOk ? config.wellfoundBaseUrl : `${config.wellfoundBaseUrl} unreachable — for dashboard mode start Wellfound's dashboard (node src/index.js dashboard)`);
+    add(`Wellfound (${config.wellfoundMode}) reachable`, wfOk, wfOk ? config.wellfoundBaseUrl : `${config.wellfoundBaseUrl} unreachable — for dashboard mode start Wellfound's dashboard (node src/index.js dashboard)`, true);
 
     add('sessions/ dir (WAHA volume)', fs.existsSync(path.resolve(process.cwd(), 'sessions')), 'docker-compose mounts ./sessions');
   }

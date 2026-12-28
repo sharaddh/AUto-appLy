@@ -1,4 +1,5 @@
-﻿import readline from 'node:readline/promises';
+﻿import { reviewApplication } from '../controllerBridge/server.js';
+import readline from 'node:readline/promises';
 import { stdin as input, stdout as output } from 'node:process';
 import fs from 'node:fs';
 import { nowIso, humanPause } from '../utils/helpers.js';
@@ -83,6 +84,9 @@ export async function prepareApplication({ page, job, profile, config, store, ro
   const existing = store.getApplicationByJobId(job.id);
   if (existing && existing.status === 'submitted') {
     return { status: 'skipped', reason: 'already_submitted', application: existing };
+  }
+  if (existing?.confirmed_by_human) {
+    return { status: 'skipped', reason: 'verify_previous_attempt', application: existing };
   }
   const artifact = store.getLatestResumeArtifactByJobId(job.id);
   const currentHash = sha256Text(String(job.description || '').trim());
@@ -195,7 +199,7 @@ export async function prepareApplication({ page, job, profile, config, store, ro
   return { status: 'prepared', report, application: app, coverLetter: cover, verdict };
 }
 
-export async function submitPreparedApplication({ page, job, config, store, prepared, _logger, confirmFn = null }) {
+export async function submitPreparedApplication({ page, job, config, store, prepared, _logger, confirmFn = null, finalCheck = null }) {
   const { supportedMode, autoSubmitEnabled } = canAttemptSubmission(config);
   if (!supportedMode) {
     const app = store.updateApplication(job.id, { status: 'pending_manual', error: `Submission mode "${config.application.mode}" does not allow automated submit.` });
@@ -249,6 +253,12 @@ export async function submitPreparedApplication({ page, job, config, store, prep
   const confirmedByHuman = true;
 
   await humanPause(config.application.pauseBeforeSubmitMs || 1000, (config.application.pauseBeforeSubmitMs || 1000) + 800);
+  if (finalCheck && (!(await isLoggedIn(page)) || !(await finalCheck()))) {
+    const app = store.updateApplication(job.id, { status: 'blocked', error: 'Session or reviewed application changed.' });
+    return { status: 'blocked', application: app };
+  }
+  // Mark the attempt before the click so a crash cannot trigger a blind retry.
+  store.updateApplication(job.id, { status: 'pending_manual', confirmedByHuman, error: 'Verify submission in Wellfound.' });
   const clickResult = await clickSubmit(page);
   if (!clickResult?.clicked) {
     const app = store.updateApplication(job.id, { status: 'failed', error: `Submit button could not be clicked${clickResult?.reason ? `: ${clickResult.reason}` : '.'}`, confirmedByHuman });
@@ -286,5 +296,11 @@ export async function applyToJob({ page, job, profile, config, store, rootDir, l
   const prepared = await prepareApplication({ page, job, profile, config, store, rootDir, logger, dryRun });
   if (prepared.status !== 'prepared') return prepared;
 
+  if (config.controllerBridge?.approvalViaWhatsApp) {
+    return reviewApplication({
+      store, config, job, page, prepared, logger,
+      submit: valid => submitPreparedApplication({ page, job, config, store, prepared, logger, confirmFn: valid, finalCheck: valid })
+    });
+  }
   return await submitPreparedApplication({ page, job, config, store, prepared, logger });
 }

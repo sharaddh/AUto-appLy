@@ -6,6 +6,7 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 import time
 from datetime import UTC, datetime
 from pathlib import Path
@@ -488,11 +489,11 @@ def compile_pdf(tex_path: Path, out_dir: Path) -> str | None:
         ("tectonic", []),
     ]
     for exe, args in candidates:
-        found = shutil.which(exe)
+        found = shutil.which(exe, path=str(Path(sys.executable).parent)) or shutil.which(exe)
         if not found:
             continue
         try:
-            subprocess.run(
+            result = subprocess.run(
                 [found] + args + [tex_path.name],
                 cwd=str(out_dir),
                 stdout=subprocess.PIPE,
@@ -501,7 +502,7 @@ def compile_pdf(tex_path: Path, out_dir: Path) -> str | None:
                 check=False,
             )
             pdf = out_dir / (tex_path.stem + ".pdf")
-            if pdf.exists() and pdf.stat().st_size > 0:
+            if result.returncode == 0 and pdf.exists() and pdf.stat().st_size > 0:
                 return str(pdf)
         except (OSError, subprocess.SubprocessError):
             continue

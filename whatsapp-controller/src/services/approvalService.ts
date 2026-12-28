@@ -104,6 +104,11 @@ export class ApprovalService {
         outcome: 'NOT_FOUND',
       };
     }
+    const reviewId = snapshot['reviewId'];
+    if (reviewId && (local.approvalStatus !== 'PENDING' || local.snapshot?.['reviewId'] !== reviewId)) {
+      this.store.audit('approval.approve', 'review_changed', { target: canonicalId });
+      return { reply: 'The prepared application changed. Check the latest review request.', outcome: 'BLOCKED' };
+    }
     this.store.upsertApplication(snapshot, {
       approvalStatus: local.approvalStatus === 'PENDING' ? 'PENDING' : local.approvalStatus,
       approvalRequestedAt: local.approvalRequestedAt,
@@ -153,6 +158,7 @@ export class ApprovalService {
     try {
       const result = await this.wellfound.submitApproval({
         applicationId: canonicalId,
+        ...(typeof reviewId === 'string' ? { reviewId } : {}),
         approvedBy: adminPhone,
         approvedAt,
         approvalMessageId: inboundMessageId,

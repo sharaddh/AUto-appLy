@@ -393,4 +393,8 @@ def build_client(cfg: dict):
         from .mock import MockLLMClient
 
         return MockLLMClient(cfg)
+    if mode == "ollama":
+        from .ollama import OllamaClient
+
+        return OllamaClient(cfg)
     return LLMClient(cfg)

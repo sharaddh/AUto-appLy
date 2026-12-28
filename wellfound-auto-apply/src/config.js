@@ -68,6 +68,7 @@ const ConfigSchema = z.object({
   }).default({}),
   controllerBridge: z.object({
     enabled: z.boolean().default(false),
+    approvalViaWhatsApp: z.boolean().default(false),
     controllerBaseUrl: z.string().default('http://127.0.0.1:4310'),
     port: z.number().int().positive().optional(),
     tokenEnv: z.string().default('CONTROLLER_BRIDGE_TOKEN'),
@@ -77,7 +78,7 @@ const ConfigSchema = z.object({
     enabled: z.boolean().default(true),
     dir: z.string().default('../apply'),
     python: z.string().default('python'),
-    mode: z.enum(['mock', 'offline', 'live', 'live_free', 'live-free']).default('mock'),
+    mode: z.enum(['mock', 'offline', 'ollama', 'live', 'live_free', 'live-free']).default('mock'),
     timeoutMs: z.number().int().positive().default(300000),
     artifactsDir: z.string().default('./data/artifacts'),
     useLatestGeneratedPdfForApply: z.boolean().default(true),

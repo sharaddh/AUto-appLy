@@ -288,3 +288,58 @@ test('explicit confirmation on mock page submits only after clickSubmit clicked=
     store.close();
   }
 });
+
+test('authenticated review uses one active form and returns the same receipt on retry', async () => {
+  const { startBridge } = await import('../src/controllerBridge/server.js');
+  const { applyToJob } = await import('../src/application/apply.js');
+  const root = tmpRoot();
+  const store = new Store(path.join(root, 'test.sqlite'));
+  const config = baseConfig(root);
+  config.application.autoSubmit = true;
+  config.dailyApplicationLimit = 1;
+  config.controllerBridge = { enabled: true, approvalViaWhatsApp: true, tokenEnv: 'TEST_REVIEW_TOKEN', port: 0 };
+  process.env.TEST_REVIEW_TOKEN = 'local-test-only';
+  const server = await startBridge({ store, config });
+  const base = 'http://127.0.0.1:' + server.address().port + '/api/v1';
+  const headers = { authorization: 'Bearer local-test-only', 'content-type': 'application/json' };
+  const post = (path, data) => fetch(base + path, { method: 'POST', headers, body: JSON.stringify(data) });
+  let context;
+  let pending;
+  try {
+    assert.equal((await fetch(base + '/status')).status, 401);
+    assert.equal((await fetch(base + '/status', { headers })).status, 200);
+    const answer = { questionId: 'q', answer: 'yes', confirmedBy: 'admin', confirmedAt: new Date().toISOString(), provenance: 'test', factType: null };
+    assert.equal((await post('/candidate-answers', answer)).status, 200);
+    assert.equal((await post('/candidate-answers', { ...answer, answer: 'changed' })).status, 409);
+    const job = seed(store, 123, 'APPLY');
+    store.db.prepare("UPDATE resume_artifacts SET pipeline_mode='live'").run();
+    context = await launchBrowser(config, root);
+    const page = await newPage(context);
+    await page.route('**/*', route => route.fulfill({ contentType: 'text/html', body: FORM_HTML }));
+    pending = applyToJob({ page, job, profile, config, store, rootDir: root, logger: { info() {}, warn() {}, error() {} } });
+    const path = '/applications/' + job.id;
+    let snapshot;
+    for (let n = 0; n < 100; n++) {
+      snapshot = (await (await fetch(base + path, { headers })).json()).application;
+      if (snapshot?.reviewId) break;
+      await new Promise(resolve => setTimeout(resolve, 100));
+    }
+    assert.deepEqual(snapshot?.blockers, []);
+    const request = { applicationId: String(job.id), reviewId: snapshot.reviewId, approvedAt: new Date().toISOString(),
+      approvedBy: 'admin', approvalMessageId: 'msg-123', idempotencyKey: 'key-123' };
+    const submit = async body => (await post(path + '/submit', body)).json();
+    assert.equal((await submit({ ...request, approvedAt: '2000-01-01T00:00:00.000Z' })).status, 'blocked');
+    const receipt = await submit(request);
+    assert.equal(receipt.status, 'submitted');
+    assert.equal((await pending).status, 'submitted');
+    assert.deepEqual(await submit(request), receipt);
+    assert.equal((await submit({ ...request, idempotencyKey: 'different' })).status, 'blocked');
+    assert.equal(store.countSubmittedToday(), 1);
+  } finally {
+    if (context) await context.close();
+    await pending;
+    await new Promise(resolve => server.close(resolve));
+    store.close();
+    delete process.env.TEST_REVIEW_TOKEN;
+  }
+});

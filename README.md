@@ -26,3 +26,34 @@ The smoke test runs the real Node adapter and Python graph in mock mode in a tem
 4. The interactive browser defaults to installed Google Chrome. Follow the client guide for login and discovery. Use `npm run prepare:jobs -- --dry-run` from the client directory to inspect preparation. Keep manual confirmation enabled and inspect the selected file before submitting.
 
 After changing the master résumé, generation settings or model, regenerate with `--force` to bypass cached assessments. Keep profiles, session state, reports and application documents private. Ignore rules do not remove files from earlier Git history.
+
+## Local AI and Linux services
+
+Ollama mode uses the installed `llama3.2:3b` model on `127.0.0.1:11434`. It does not use OpenRouter keys or switch to a hosted provider. Start Ollama and install the model locally before choosing this mode. To test a job description against your master résumé, run the following from the repository root.
+
+```bash
+(cd apply && .venv/bin/python main.py --ollama --jd samples/sample_jd.txt --out data/review)
+```
+
+The pipeline returns 0 for APPLY, 3 for SKIP, 5 for STRETCH and 6 for a blocked draft. Review the report, the submitted facts, and every generated document. The manifest records model calls and any fallback roles. PDF output requires a working LaTeX installation with the template's fonts and packages. The compiler can be on PATH or beside the virtual environment's Python executable.
+
+Set `APPLY_MODE=ollama` in the Wellfound client's private `.env` to use local AI for generation. An explicit `--mode` overrides this preference. To explore listings without submitting, run the following in `wellfound-auto-apply/`.
+
+```bash
+npm run login
+npm run discover
+npm run match
+node src/index.js stats
+# Replace 2 with the chosen job ID from the dashboard.
+node src/index.js generate-resume --job-id 2 --mode ollama --force
+```
+
+The optional Linux launcher uses systemd user services, rootless Docker, slirp4netns and the standalone Docker Compose executable. It searches `whatsapp-controller/.runtime/bin` and PATH. Configure the [private bridge and gateway](whatsapp-controller/docs/WELLFOUND_BRIDGE.md) first. Build the controller after each source change. Services run in the current user session.
+
+```bash
+bash scripts/local.sh start
+bash scripts/local.sh status
+bash scripts/local.sh stop
+```
+
+The dashboard is at http://127.0.0.1:3141. The controller's /health checks SQLite. Its /ready endpoint returns HTTP 503 until the bridge responds and WhatsApp is paired. View service logs with `journalctl --user -u autoapply-dashboard -u autoapply-controller -u autoapply-engine`. Logs and browser profiles may contain personal data.
