@@ -56,13 +56,15 @@ const SKILL_DISPLAY = {
   'etl pipelines': 'ETL Pipelines'
 };
 
+const aliasIndex = new Map();
+for (const [key, aliases] of Object.entries(SKILL_ALIASES)) {
+  for (const name of [key, ...aliases]) aliasIndex.set(normalizeText(name), key);
+}
+
 function canonicalSkill(skill) {
   const n = normalizeText(skill);
   if (!n) return null;
-  for (const [canonical, aliases] of Object.entries(SKILL_ALIASES)) {
-    if (normalizeText(canonical) === n || aliases.some((a) => normalizeText(a) === n)) return SKILL_DISPLAY[canonical] || canonical;
-  }
-  return skill;
+  return SKILL_DISPLAY[aliasIndex.get(n)] || skill;
 }
 
 function escapeRegex(s) {
@@ -113,7 +115,7 @@ function countSkillHits(text, skills) {
   const hits = [];
   for (const skill of skills || []) {
     const canonical = canonicalSkill(skill) || skill;
-    const aliases = SKILL_ALIASES[normalizeText(canonical)] || [canonical];
+    const aliases = SKILL_ALIASES[aliasIndex.get(normalizeText(canonical))] || [canonical];
     if (aliases.some((a) => phraseInText(hay, a)) || phraseInText(hay, canonical)) hits.push(canonical);
   }
   return uniqueStrings(hits);
@@ -130,7 +132,7 @@ function hasYearRange(text) {
 }
 
 function extractYearsRequired(text) {
-  const h = normalizeText(text);
+  const h = normalizeText(String(text).replace(/[–—]/g, '-'));
   const range = h.match(/\b(\d+)\s*(?:-|to)\s*(\d+)\s*\+?\s*(?:years?|yrs?)\b/);
   if (range) return { min: Number(range[1]), max: Number(range[2]) };
   const plus = h.match(/\b(\d{1,2})\s*\+?\s*(?:years?|yrs?)\b/);
@@ -143,16 +145,16 @@ function extractYearsRequired(text) {
 
 function detectSenioritySignals({ title = '', description = '', experienceText = '', jobType = '' }) {
   const titleText = normalizeText(title);
-  const expText = normalizeText([experienceText, jobType].filter(Boolean).join(' '));
+  const expText = normalizeText([experienceText, jobType].filter(Boolean).join(' ').replace(/[–—]/g, '-'));
   const bodyText = normalizeText(description);
   const strongText = `${titleText} ${expText}`;
 
   const seniorRe = /\b(senior|sr|staff|principal|architect|lead|head|director|manager|vp)\b/;
-  const midRe = /\b(mid level|middle|intermediate)\b/;
+  const midRe = /\b(mid[ -]level|middle|intermediate)\b/;
   const juniorRe = /\b(junior|jr)\b/;
   // Word-bounded to avoid "internal"/"international".
   const internshipRe = /\b(internship|interns?|trainee|co\s?-?ops?|apprentices?|student\s+interns?)\b/;
-  const fresherRe = /\b(fresher|fresh\s+graduate|new\s+grad|entry\s+level|graduate\s+role|0\s*[-to]\s*1\s*years?)\b/;
+  const fresherRe = /\b(fresher|fresh\s+graduate|new\s+grad|entry[ -]+level|graduate\s+role|0\s*(?:-|to)\s*1\s*years?)\b/;
 
   const yearsReq = extractYearsRequired(`${experienceText}\n${title}\n${description}`) || extractYearsRequired(description);
   const seniorFromYears = !!(yearsReq && yearsReq.min >= 5);

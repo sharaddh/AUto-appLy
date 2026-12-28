@@ -35,3 +35,4 @@ dist/
 *.gz
 .DS_Store
 Thumbs.db
+.venv/

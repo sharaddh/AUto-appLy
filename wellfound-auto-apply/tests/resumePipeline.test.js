@@ -105,3 +105,22 @@ print('Output folder: ' + out)
   assert.equal(result.ok, false);
   assert.match(result.error, /JD hash mismatch/);
 });
+
+test('cache isolates modes, job identity and failed reruns', async () => {
+  const rootDir = tmpDir();
+  const main = writeFakePipeline(path.join(rootDir, 'apply'));
+  const config = { resumePipeline: { dir: 'apply', mode: 'mock' } };
+  const job = { id: 1, title: 'Engineer', company: 'One', description: 'Python' };
+  const run = () => runResumePipelineForJob({ job, config, rootDir });
+  assert.equal((await run()).ok, true);
+  config.resumePipeline.mode = 'live';
+  const live = await run();
+  assert.equal(live.mode, 'live');
+  assert.equal(live.reused, false);
+  job.company = 'Two';
+  assert.equal((await run()).reused, false);
+  fs.writeFileSync(main, 'print("No output")');
+  const failed = await runResumePipelineForJob({ job, config, rootDir, force: true });
+  assert.equal(failed.ok, false);
+  assert.equal(failed.paths, null);
+});

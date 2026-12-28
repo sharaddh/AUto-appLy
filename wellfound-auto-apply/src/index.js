@@ -353,7 +353,7 @@ export async function cmdGenerateResume({ config, rootDir, store, logger, jobId,
     }
 
     // APPLY/STRETCH: allow resume reuse selection AFTER verdict is known.
-    const resumeDir = path.resolve(config?.resumePipeline?.resumeLibraryDir || 'D:/resume');
+    const resumeDir = path.resolve(config?.resumePipeline?.resumeLibraryDir || './resumes');
     let reuseSelection = { shouldReuse: false, candidates: [], threshold: config?.resumePipeline?.reuseMinScore ?? 0.55, best: null };
     try {
       const library = indexResumeLibrary({ resumeDir, pythonCmd: config?.resumePipeline?.python || 'python', logger });

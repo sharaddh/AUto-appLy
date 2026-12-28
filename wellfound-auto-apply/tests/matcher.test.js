@@ -199,3 +199,11 @@ test('keeps real internship role classified as internship', () => {
   assert.equal(result.breakdown.seniority.internship, true);
   assert.match(result.reasons.join(' '), /Internship role detected/);
 });
+
+test('punctuated aliases and Unicode year ranges retain their meaning', () => {
+  const job = { title: 'Entry-level Software Engineer', experienceText: '0–1 years', description: 'CICD, CPP' };
+  const result = scoreJob(job, { ...config, skills: ['CI/CD', 'C++'] }, {});
+  assert.deepEqual(result.breakdown.skillHits, ['CI/CD', 'C++']);
+  assert.deepEqual(result.breakdown.yearsRequired, { min: 0, max: 1 });
+  assert.equal(result.breakdown.seniority.fresher, true);
+});

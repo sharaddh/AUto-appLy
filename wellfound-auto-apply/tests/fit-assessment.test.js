@@ -67,3 +67,16 @@ test('skip flag wins over a forced APPLY verdict (conservative)', () => {
   });
   assert.equal(fit.verdict, 'SKIP');
 });
+
+test('conflicting assessment fields preserve the more restrictive outcome', () => {
+  for (const [exitCode, expected] of [[6, null], [3, 'SKIP'], [5, 'STRETCH']]) {
+    const result = extractFitAssessment({
+      artifacts: artifacts({ verdict: 'APPLY' }, { fit_verdict: 'APPLY' }), exitCode
+    });
+    assert.equal(result.verdict, expected);
+  }
+  const conflict = extractFitAssessment({
+    artifacts: artifacts({ verdict: 'SKIP' }, { fit_verdict: 'APPLY' }), exitCode: 0
+  });
+  assert.equal(conflict.verdict, 'SKIP');
+});

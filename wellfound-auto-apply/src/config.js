@@ -75,13 +75,13 @@ const ConfigSchema = z.object({
   }).default({ enabled: false, controllerBaseUrl: 'http://127.0.0.1:4310', tokenEnv: 'CONTROLLER_BRIDGE_TOKEN', flushIntervalMs: 5000 }),
   resumePipeline: z.object({
     enabled: z.boolean().default(true),
-    dir: z.string().default('D:/apply'),
+    dir: z.string().default('../apply'),
     python: z.string().default('python'),
     mode: z.enum(['mock', 'offline', 'live', 'live_free', 'live-free']).default('mock'),
     timeoutMs: z.number().int().positive().default(300000),
     artifactsDir: z.string().default('./data/artifacts'),
     useLatestGeneratedPdfForApply: z.boolean().default(true),
-    resumeLibraryDir: z.string().default('D:/resume'),
+    resumeLibraryDir: z.string().default('./resumes'),
     reuseMinScore: z.number().min(0).max(1).default(0.55)
   }).default({})
 });

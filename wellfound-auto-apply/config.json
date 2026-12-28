@@ -100,13 +100,13 @@
                  },
     "resumePipeline":  {
                            "enabled":  true,
-                           "dir":  "D:/apply",
+                           "dir":  "../apply",
                            "python":  "python",
                            "mode":  "mock",
                            "timeoutMs":  300000,
                            "artifactsDir":  "./data/artifacts",
                            "useLatestGeneratedPdfForApply":  true,
-                           "resumeLibraryDir":  "D:/resume",
+                           "resumeLibraryDir":  "./resumes",
                            "reuseMinScore":  0.55
                        }
 }

@@ -14,7 +14,7 @@
     "dashboard": "node src/index.js dashboard",
     "login": "node src/index.js login",
     "match": "node src/index.js match",
-    "prepare": "node src/index.js prepare",
+    "prepare:jobs": "node src/index.js prepare",
     "run": "node src/index.js run",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix"

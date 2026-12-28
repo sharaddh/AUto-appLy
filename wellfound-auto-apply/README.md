@@ -167,7 +167,7 @@ Scores stored jobs against your config/profile and marks eligible jobs.
 ### 4. Prepare applications (recommended)
 
 ```bash
-npm run prepare
+npm run prepare:jobs
 ```
 
 For top eligible jobs, the bot opens the job page, opens the Wellfound apply modal (if present), fills the note and supported fields, and **does not submit**. Unknown/sensitive questions are flagged and recorded.
@@ -269,7 +269,7 @@ Browser workflow tests are intentionally not fully automated against live Wellfo
 1. `npm run login`
 2. `npm run discover`
 3. `npm run match`
-4. `npm run prepare -- --dry-run`
+4. `npm run prepare:jobs -- --dry-run`
 5. Confirm the dashboard and DB records.
 
 ## Troubleshooting
