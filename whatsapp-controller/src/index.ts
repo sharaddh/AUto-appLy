@@ -1,3 +1,6 @@
+import { createServer } from 'node:http';
+import { once } from 'node:events';
+import { mkdirSync, lstatSync, unlinkSync } from 'node:fs';
 import { HttpWahaClient } from './adapters/waha.js';
 import { createWellfoundAdapter } from './adapters/wellfound.js';
 import { buildApp } from './api/server.js';
@@ -88,6 +91,21 @@ async function main(): Promise<void> {
     .catch(() => undefined);
 
   await app.listen({ port: config.port, host: config.host });
+  // A rootless container cannot reach host loopback. Expose only the
+  // authenticated webhook through a private Unix socket.
+  const relay = createServer((req, res) => {
+    if (req.method === 'POST' && req.url === '/webhooks/waha') app.routing(req, res);
+    else res.writeHead(404).end();
+  });
+  if (process.env.WAHA_SOCKET_RELAY === '1') {
+    if (!config.wahaWebhookSecret) throw new Error('Socket relay requires a webhook secret');
+    mkdirSync('./data/webhook', { recursive: true, mode: 0o700 });
+    const socket = './data/webhook/controller.sock';
+    // The exclusive controller port is held, so an old socket is stale.
+    if (lstatSync(socket, { throwIfNoEntry: false })?.isSocket()) unlinkSync(socket);
+    relay.listen(socket);
+    await once(relay, 'listening');
+  }
   logger.info(
     {
       port: config.port,
@@ -107,6 +125,7 @@ async function main(): Promise<void> {
     clearInterval(scheduler);
     stopWorker();
     try {
+      if (relay.listening) relay.close();
       await app.close();
     } catch (e) {
       logger.error({ err: e }, 'Error closing HTTP server');

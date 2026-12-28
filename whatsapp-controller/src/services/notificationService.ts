@@ -23,6 +23,7 @@ export class NotificationService {
 
   /** Notify all configured recipients (dedupe by eventId+type+recipient). */
   notifyAll(type: string, body: string, eventId?: string | null): number {
+    if (!this.config.outboundEnabled) return 0;
     let inserted = 0;
     for (const recipient of this.config.notificationRecipients) {
       const key = this.dedupeKey([eventId ?? '', type, recipient, body]);
@@ -35,6 +36,7 @@ export class NotificationService {
 
   /** Reply to one admin (command responses). Dedupe by inbound provider message id. */
   replyTo(recipientE164: string, type: string, body: string, dedupePart: string): boolean {
+    if (!this.config.outboundEnabled) return false;
     return this.store.enqueueNotification({
       dedupeKey: this.dedupeKey(['reply', dedupePart, type, recipientE164]),
       recipientE164,
@@ -48,8 +50,11 @@ export class NotificationService {
     let sent = 0;
     let retried = 0;
     let dead = 0;
+    if (!this.config.outboundEnabled || !due.length) return { sent, retried, dead };
+    const session = await this.waha.getSession();
+    if (!session.reachable || session.status !== 'WORKING') return { sent, retried, dead };
     for (const n of due) {
-      this.store.markNotificationSending(n.id);
+      if (!this.store.markNotificationSending(n.id, n.attempts)) continue;
       try {
         const res = await this.waha.sendText(n.recipientE164, n.body);
         this.store.markNotificationSent(n.id, res.providerMessageId);

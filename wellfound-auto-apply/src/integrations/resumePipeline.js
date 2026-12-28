@@ -4,14 +4,14 @@ import crypto from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { ensureDir, nowIso } from '../utils/helpers.js';
 
-const DEFAULT_PIPELINE_DIR = 'D:\\apply';
+const DEFAULT_PIPELINE_DIR = '../apply';
 
 export function sha256Text(text) {
   return crypto.createHash('sha256').update(String(text || ''), 'utf8').digest('hex');
 }
 
 function resolvePythonCommand(config) {
-  const configured = config?.resumePipeline?.python || process.env.APPLY_PYTHON || process.env.PYTHON;
+  const configured = process.env.APPLY_PYTHON || config?.resumePipeline?.python || process.env.PYTHON;
   if (configured) return { command: configured, argsPrefix: [] };
   // Windows launcher fallback is common; keep explicit.
   return { command: 'python', argsPrefix: [] };
@@ -19,9 +19,10 @@ function resolvePythonCommand(config) {
 
 function normalizeMode(mode) {
   const m = String(mode || 'mock').toLowerCase();
+  if (m === 'ollama') return 'ollama';
   if (m === 'mock' || m === 'offline') return 'mock';
   if (m === 'live' || m === 'live_free' || m === 'live-free') return 'live';
-  return 'mock';
+  throw new Error('Unsupported resume mode: ' + mode);
 }
 
 function parseOutputDir(stdout, stderr) {
@@ -139,9 +140,13 @@ export function extractFitAssessment({ artifacts, stdout = '', stderr = '', exit
   const normalized = String(rawVerdict || '').trim().toUpperCase();
   const allowed = new Set(['APPLY', 'STRETCH', 'SKIP']);
   const outcome = String(report?.outcome ?? manifest?.outcome ?? '').trim().toUpperCase();
-  const blockedFlag = report?.blocked === true || outcome === 'DRAFT';
-  const skipFlag = report?.skip === true || outcome === 'SKIP';
-  const lowMatchFlag = report?.low_match === true || outcome === 'STRETCH';
+  // A permissive field must never override a stricter assessment.
+  const signals = [report?.outcome, manifest?.outcome, report?.verdict, report?.fit_verdict,
+    report?.fit_gate?.verdict, manifest?.fit_verdict].map(v => String(v || '').trim().toUpperCase());
+  const codes = [exitCode, report?.exit_code, manifest?.exit_code].map(Number);
+  const blockedFlag = report?.blocked === true || manifest?.blocked === true || signals.includes('DRAFT') || codes.includes(6);
+  const skipFlag = report?.skip === true || signals.includes('SKIP') || codes.includes(3);
+  const lowMatchFlag = report?.low_match === true || signals.includes('STRETCH') || codes.includes(5);
 
   let verdict = null;
   if (rawVerdict && !allowed.has(normalized)) {
@@ -208,7 +213,7 @@ export async function runResumePipelineForJob({
   config,
   rootDir,
   logger = null,
-  mode = 'mock',
+  mode,
   timeoutMs = 300000,
   force = false
 }) {
@@ -218,7 +223,7 @@ export async function runResumePipelineForJob({
     throw new Error(`Job ${job.id} has no description/JD text to send to the resume pipeline.`);
   }
 
-  const pipelineDir = path.resolve(config?.resumePipeline?.dir || config?.resumePipeline?.pipelineDir || DEFAULT_PIPELINE_DIR);
+  const pipelineDir = path.resolve(rootDir, config?.resumePipeline?.dir || config?.resumePipeline?.pipelineDir || DEFAULT_PIPELINE_DIR);
   const mainPy = path.join(pipelineDir, 'main.py');
   if (!fs.existsSync(mainPy)) {
     throw new Error(`Resume pipeline entry point not found at ${mainPy}`);
@@ -226,17 +231,19 @@ export async function runResumePipelineForJob({
 
   const resolvedMode = normalizeMode(mode || config?.resumePipeline?.mode || 'mock');
   const jdHash = sha256Text(jdText);
+  const identity = sha256Text(JSON.stringify([pipelineDir, job.title, job.company, jdHash]));
   const artifactsRoot = path.resolve(rootDir, config?.resumePipeline?.artifactsDir || path.join('data', 'artifacts'));
-  const jobArtifactDir = path.join(artifactsRoot, `job-${job.id}`);
+  const jobArtifactDir = path.join(artifactsRoot, `job-${job.id}`, resolvedMode);
   ensureDir(jobArtifactDir);
 
   // Reuse existing artifacts for same job+JD hash unless forced. The cached
   // report/manifest must still validate and yield the existing fit verdict.
   if (!force) {
-    const existing = newestDir(jobArtifactDir);
+    const lastRun = safeReadJson(path.join(jobArtifactDir, 'completed.json'));
+    const existing = lastRun?.identity === identity ? lastRun.outputDir : null;
     const existingArtifacts = collectArtifactsFromDir(existing);
     const association = validateArtifactAssociation({ artifacts: existingArtifacts, expectedJdHash: jdHash, job });
-    const cachedExitCode = existingArtifacts?.manifest?.exit_code ?? existingArtifacts?.report?.exit_code ?? 0;
+    const cachedExitCode = lastRun?.exitCode;
     const fit = extractFitAssessment({ artifacts: existingArtifacts, exitCode: cachedExitCode });
     if (existingArtifacts && association.errors.length === 0 && fit.errors.length === 0 && fit.verdict) {
       logger?.info?.('Reusing existing generated resume artifacts for job/JD hash.', { jobId: job.id, outputDir: existingArtifacts.outputDir, fitVerdict: fit.verdict });
@@ -267,7 +274,9 @@ export async function runResumePipelineForJob({
     }
   }
 
-  const jdFile = path.join(jobArtifactDir, `jd-${jdHash.slice(0, 12)}.txt`);
+  // A failed or concurrent process must never inherit another run's output.
+  const runDir = fs.mkdtempSync(path.join(jobArtifactDir, 'run-'));
+  const jdFile = path.join(runDir, `jd-${jdHash.slice(0, 12)}.txt`);
   fs.writeFileSync(jdFile, jdText, 'utf8');
 
   const python = resolvePythonCommand(config);
@@ -277,10 +286,11 @@ export async function runResumePipelineForJob({
     '--jd', jdFile,
     '--company', String(job.company || 'Unknown Company'),
     '--role', String(job.title || 'Unknown Role'),
-    '--out', jobArtifactDir
+    '--out', runDir
   ];
   // Preserve free/offline/mock safety by default.
   if (resolvedMode === 'mock') args.push('--mock');
+  if (resolvedMode === 'ollama') args.push('--ollama');
   if (resolvedMode === 'live') args.push('--live');
 
   const startedAt = Date.now();
@@ -321,7 +331,8 @@ export async function runResumePipelineForJob({
   });
 
   const hintedDir = parseOutputDir(result.stdout, result.stderr);
-  const outputDir = (hintedDir && fs.existsSync(hintedDir)) ? hintedDir : newestDir(jobArtifactDir);
+  const outputDir = (hintedDir && path.dirname(path.resolve(hintedDir)) === runDir && fs.existsSync(hintedDir))
+    ? hintedDir : newestDir(runDir);
   const artifacts = collectArtifactsFromDir(outputDir);
   const association = validateArtifactAssociation({ artifacts, expectedJdHash: jdHash, job });
   const associationErrors = association.errors || [];
@@ -335,7 +346,7 @@ export async function runResumePipelineForJob({
   const error = ok ? null : [
     ...associationErrors,
     ...fit.errors,
-    (!COMPLETED_PIPELINE_EXIT_CODES.has(Number(result.exitCode)) ? result.error : null)
+    (result.exitCode == null || !COMPLETED_PIPELINE_EXIT_CODES.has(Number(result.exitCode)) ? result.error : null)
   ].filter(Boolean).join(' | ') || null;
 
   const payload = {
@@ -365,6 +376,11 @@ export async function runResumePipelineForJob({
     warnings
   };
 
+  if (ok) {
+    const marker = path.join(runDir, 'completed.json');
+    fs.writeFileSync(marker, JSON.stringify({ identity, outputDir, exitCode: result.exitCode }));
+    fs.renameSync(marker, path.join(jobArtifactDir, 'completed.json'));
+  }
   if (ok) logger?.info?.('Resume pipeline completed', { jobId: job.id, outputDir: payload.outputDir, jdHash, fitVerdict: payload.fitVerdict });
   else logger?.error?.('Resume pipeline failed or verdict invalid', { jobId: job.id, error, outputDir: payload.outputDir, fitVerdict: payload.fitVerdict });
 

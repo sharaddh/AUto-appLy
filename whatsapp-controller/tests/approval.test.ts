@@ -29,6 +29,20 @@ describe('approval flow (stub Wellfound — never submits real applications)', (
     expect(reply).toContain('61');
   });
 
+  it('binds the decision to the review that requested approval', async () => {
+    const snapshot = await seedPending({ reviewId: 'original' });
+    ctx.wellfound.seed({ ...snapshot, reviewId: 'replacement' });
+    await dispatchWhatsApp(ctx, { text: 'APPROVE 61' });
+    expect(ctx.wellfound.submitCalls).toHaveLength(0);
+    expect(ctx.waha.lastTextTo(ADMIN1)).toContain('changed');
+  });
+
+  it('includes the active review in the submission request', async () => {
+    await seedPending({ reviewId: 'current' });
+    await dispatchWhatsApp(ctx, { text: 'APPROVE 61' });
+    expect(ctx.wellfound.submitCalls[0]?.reviewId).toBe('current');
+  });
+
   it('duplicate APPROVE cannot submit twice', async () => {
     await seedPending();
     await dispatchWhatsApp(ctx, { text: 'APPROVE 61' });

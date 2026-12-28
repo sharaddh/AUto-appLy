@@ -89,9 +89,12 @@ export async function buildApp(ctx: AppContext): Promise<FastifyInstance> {
       dbOk = false;
     }
     const waha = await ctx.waha.getSession();
-    const ready = dbOk;
+    const bridge = await ctx.wellfound.ping().catch(() => false);
+    const ready = config.outboundEnabled && dbOk && bridge && waha.reachable && waha.status === 'WORKING';
     return reply.status(ready ? 200 : 503).send({
       ready,
+      bridge,
+      outboundEnabled: config.outboundEnabled,
       db: dbOk ? 'ok' : 'error',
       waha: waha.reachable ? waha.status : 'UNREACHABLE',
       wellfoundMode: ctx.wellfound.mode,

@@ -6,6 +6,23 @@ import { extractCompanyFromTitle, resolveCompanyName } from '../utils/companyNam
 const SCHEMA_SQL = `
 PRAGMA journal_mode = WAL;
 PRAGMA foreign_keys = ON;
+PRAGMA busy_timeout = 3000;
+
+CREATE TABLE IF NOT EXISTS controller_reviews (
+  id TEXT PRIMARY KEY,
+  job_id INTEGER NOT NULL,
+  prepared_at TEXT NOT NULL,
+  expires INTEGER NOT NULL,
+  heartbeat INTEGER NOT NULL,
+  request_key TEXT UNIQUE,
+  message_id TEXT UNIQUE,
+  approval TEXT,
+  result TEXT
+);
+CREATE INDEX IF NOT EXISTS review_job ON controller_reviews(job_id, prepared_at);
+CREATE TABLE IF NOT EXISTS controller_answers (
+  question_id TEXT PRIMARY KEY, payload TEXT NOT NULL
+);
 
 CREATE TABLE IF NOT EXISTS jobs (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -468,7 +485,7 @@ export class Store {
       cover_letter: patch.coverLetter ?? existing.cover_letter,
       answers_json: JSON.stringify(patch.answers ?? JSON.parse(existing.answers_json || '{}')),
       resume_path: patch.resumePath ?? existing.resume_path,
-      error: patch.error ?? existing.error,
+      error: patch.error === undefined ? existing.error : patch.error,
       confirmation_required: (patch.confirmationRequired ?? !!existing.confirmation_required) ? 1 : 0,
       confirmed_by_human: (patch.confirmedByHuman ?? !!existing.confirmed_by_human) ? 1 : 0,
       prepared_at: patch.preparedAt ?? existing.prepared_at,

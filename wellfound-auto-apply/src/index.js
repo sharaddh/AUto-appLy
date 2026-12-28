@@ -9,6 +9,7 @@ import { launchBrowser, newPage, requireLogin, verifySessionPersistence } from '
 import { discoverJobs } from './discovery/wellfound.js';
 import { scoreJob } from './matching/matcher.js';
 import { applyToJob } from './application/apply.js';
+import { startBridge } from './controllerBridge/server.js';
 import { startDashboard } from './dashboard/server.js';
 import { KnowledgeBase } from './whatsapp/knowledgeBase.js';
 import { createWhatsAppClient } from './whatsapp/client.js';
@@ -47,7 +48,7 @@ Options:
   --dry-run              Do not submit; fill/inspect only.
   --limit <n>            Max jobs to process for prepare/apply.
   --job-id <n>           Job ID (required for generate-resume).
-  --mode <mock|live>     Resume pipeline mode for generate-resume (default: config.resumePipeline.mode or mock).
+  --mode <mock|ollama|live>     Resume pipeline mode for generate-resume (default: config.resumePipeline.mode or mock).
   --force                Regenerate resume artifacts even if same JD hash already exists.
   --headed               Force headed browser (default comes from config).
   --help                 Show help.
@@ -112,7 +113,9 @@ async function cmdLogin({ config, rootDir, logger }) {
     console.log('Log in to Wellfound manually, then navigate to your jobs page.');
     console.log('When finished, return here and press Ctrl+C to close, or close the browser window.');
     // Keep process alive while user logs in.
-    await page.waitForTimeout(1000 * 60 * 15); // 15 minutes
+    await page.waitForEvent('close', { timeout: 15 * 60 * 1000 }).catch(err => {
+      if (!page.isClosed() && err.name !== 'TimeoutError') throw err;
+    });
   });
 }
 
@@ -353,7 +356,7 @@ export async function cmdGenerateResume({ config, rootDir, store, logger, jobId,
     }
 
     // APPLY/STRETCH: allow resume reuse selection AFTER verdict is known.
-    const resumeDir = path.resolve(config?.resumePipeline?.resumeLibraryDir || 'D:/resume');
+    const resumeDir = path.resolve(config?.resumePipeline?.resumeLibraryDir || './resumes');
     let reuseSelection = { shouldReuse: false, candidates: [], threshold: config?.resumePipeline?.reuseMinScore ?? 0.55, best: null };
     try {
       const library = indexResumeLibrary({ resumeDir, pythonCmd: config?.resumePipeline?.python || 'python', logger });
@@ -619,7 +622,16 @@ async function cmdApply({ config, rootDir, store, logger, profile, dryRun = fals
 async function cmdDashboard({ config, store, logger }) {
   const dashboard = await startDashboard({ store, config, rootDir: ROOT, logger });
 
-  // Phase 1: while the dashboard runs, flush pending controller outbox events on an interval.
+  let bridge;
+  try {
+    if (config.controllerBridge?.enabled && process.env[config.controllerBridge.tokenEnv]) {
+      bridge = await startBridge({ config, store });
+      logger.info('Local controller bridge listening', { port: bridge.address().port });
+    }
+  } catch (err) {
+    await dashboard.close();
+    throw err;
+  }
   const bridgeConfig = getBridgeConfig(config);
   let outboxTimer = null;
   if (bridgeConfig.enabled) {
@@ -637,6 +649,7 @@ async function cmdDashboard({ config, store, logger }) {
     if (outboxTimer) clearInterval(outboxTimer);
     logger.info(`Dashboard shutting down (${signal})...`);
     try {
+      if (bridge) await new Promise(resolve => bridge.close(resolve));
       await dashboard.close();
     } catch (err) {
       logger.error('Error closing dashboard server', { error: err.message });
@@ -693,6 +706,7 @@ async function main() {
   const configPath = args.config || 'config.json';
   const { config } = loadConfig(ROOT, configPath);
   if (args.headed) config.browser.headless = false;
+  if (process.env.APPLY_MODE === 'ollama' && config.resumePipeline) config.resumePipeline.mode = 'ollama';
   if (args.dryRun) config.application.mode = 'dry-run';
 
   ensureDir(path.resolve(ROOT, 'data'));

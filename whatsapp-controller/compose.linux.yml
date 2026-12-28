@@ -1,0 +1,20 @@
+# Private webhook transport for Linux rootless Docker. No host ports.
+services:
+  relay:
+    image: devlikeapro/waha:latest-2026.11.1@sha256:10269d02a020472ca6ed6d58a3a7c3a67cae6a551bb45ebdfe3492077121feaf
+    restart: unless-stopped
+    user: "0:0"
+    cap_drop: [ALL]
+    read_only: true
+    volumes:
+      - ./data/webhook:/webhook:ro
+    entrypoint: ["node", "-e"]
+    command:
+      - |
+        const net = require('node:net');
+        net.createServer(client => {
+          const upstream = net.connect('/webhook/controller.sock');
+          upstream.on('error', () => client.destroy());
+          client.on('error', () => upstream.destroy());
+          client.pipe(upstream).pipe(client);
+        }).listen(4310, '0.0.0.0');

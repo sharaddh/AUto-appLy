@@ -108,6 +108,7 @@ function snapshotFromData(
   };
   const merged: ApplicationSnapshot = {
     ...base,
+    reviewId: asString(data['reviewId']) ?? base['reviewId'],
     applicationId,
     jobId: asString(data['jobId']) ?? base.jobId ?? applicationId,
     company: asString(data['company']) ?? base.company,

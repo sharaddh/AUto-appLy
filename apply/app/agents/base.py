@@ -136,12 +136,21 @@ class AgentMixin:
         name = self.base.get("header", {}).get("name", "Candidate")
         role = state.get("role") or state.get("jd", {}).get("role") or "this role"
         company = state.get("company") or state.get("jd", {}).get("company") or ""
-        achievements = [item.get("text", "") for item in self.base.get("achievements", [])[:2]]
-        body = " ".join(item for item in achievements if item)
+        facts = [
+            str(bullet.get("text") or "").strip()
+            for section in ("experience", "projects")
+            for entry in self.base.get(section, [])
+            for bullet in entry.get("bullets", [])
+            if bullet.get("text")
+        ]
+        terms = set(normalize_text(state.get("jd_text", "")).split())
+        facts.sort(key=lambda line: len(terms.intersection(normalize_text(line).split())), reverse=True)
+        examples = "".join(f"- {line}\n" for line in facts[:2])
+        body = f"Two examples from my work are relevant here.\n\n{examples}\n" if examples else ""
         target = f"{role}" + (f" at {company}" if company else "")
         return (
             "Dear Hiring Manager,\n\n"
-            f"I am applying for {target}. My background includes: {body or 'the work shown in my resume'}. "
+            f"I am applying for {target}. {body}"
             "I would welcome the chance to discuss how this experience can support your team.\n\n"
             f"Sincerely,\n{name}"
         )

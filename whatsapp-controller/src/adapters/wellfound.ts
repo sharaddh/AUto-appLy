@@ -95,7 +95,8 @@ export class HttpWellfoundAdapter implements WellfoundAdapter {
 
   private async request(pathname: string, init: RequestInit = {}): Promise<Response> {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), this.timeoutMs);
+    const timeout = pathname.endsWith('/submit') ? Math.max(25000, this.timeoutMs) : this.timeoutMs;
+    const timer = setTimeout(() => controller.abort(), timeout);
     try {
       return await this.fetchFn(`${this.baseUrl}${pathname}`, {
         ...init,

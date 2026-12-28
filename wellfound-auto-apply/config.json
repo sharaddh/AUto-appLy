@@ -87,6 +87,7 @@
         "enabled":  true,
         "controllerBaseUrl":  "http://127.0.0.1:4310",
         "port":  3143,
+        "approvalViaWhatsApp": false,
         "tokenEnv":  "CONTROLLER_BRIDGE_TOKEN",
         "flushIntervalMs":  5000
     },
@@ -100,13 +101,13 @@
                  },
     "resumePipeline":  {
                            "enabled":  true,
-                           "dir":  "D:/apply",
+                           "dir":  "../apply",
                            "python":  "python",
                            "mode":  "mock",
-                           "timeoutMs":  300000,
+                           "timeoutMs":  360000,
                            "artifactsDir":  "./data/artifacts",
                            "useLatestGeneratedPdfForApply":  true,
-                           "resumeLibraryDir":  "D:/resume",
+                           "resumeLibraryDir":  "./resumes",
                            "reuseMinScore":  0.55
                        }
 }

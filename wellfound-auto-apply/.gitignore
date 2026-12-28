@@ -12,3 +12,7 @@ resumes/*.pdf
 playwright-report/
 test-results/
 tmp/
+
+data/artifacts/
+data/whatsapp-knowledge.json
+resumes/

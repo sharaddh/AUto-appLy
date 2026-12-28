@@ -99,6 +99,7 @@ def main() -> int:
     )
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--mock", action="store_true", help="Run offline with deterministic fixtures.")
+    mode.add_argument("--ollama", action="store_true", help="Use local Ollama llama3.2:3b.")
     mode.add_argument("--live", action="store_true", help="Run free-model Live mode (zero cost).")
     args = ap.parse_args()
 
@@ -142,8 +143,14 @@ def main() -> int:
         return finish(EXIT_INPUT, error="config", message=str(e))
     if args.mock:
         cfg.setdefault("provider", {})["mode"] = "mock"
+    if args.ollama:
+        cfg.setdefault("provider", {})["mode"] = "ollama"
     if args.live:
         cfg.setdefault("provider", {})["mode"] = "live"
+    if cfg.get("provider", {}).get("mode") == "ollama":
+        # Leave time for validation and the cover letter on a CPU-only machine.
+        settings = cfg.setdefault("pipeline", {})
+        settings["max_iterations"] = int(settings.get("ollama_revisions", 0))
     if args.out:
         cfg.setdefault("paths", {})["output_dir"] = args.out
     if args.no_cover_letter:
