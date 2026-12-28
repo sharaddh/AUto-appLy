@@ -134,6 +134,14 @@ export async function prepareApplication({ page, job, profile, config, store, ro
   let coverFallbackReason = null;
   if (generatedCover) {
     cover = { text: generatedCover, provider: 'pipeline-artifact' };
+    try {
+      const manifest = JSON.parse(fs.readFileSync(artifact.manifest_path, 'utf8'));
+      if (manifest.degraded_roles?.includes('cover_letter')) {
+        coverFallbackReason = 'Pipeline used a fallback letter. Read it before applying.';
+      }
+    } catch {
+      coverFallbackReason = 'Unable to validate cover letter provenance in the manifest.';
+    }
   } else {
     cover = await generateCoverLetter({ profile, job, config, logger });
     coverFallbackReason = 'D:/apply cover letter artifact missing/unreadable (.txt); used template fallback.';

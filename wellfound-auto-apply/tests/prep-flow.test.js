@@ -343,3 +343,23 @@ test('authenticated review uses one active form and returns the same receipt on 
     delete process.env.TEST_REVIEW_TOKEN;
   }
 });
+
+test('fallback cover letters require manual review with an otherwise valid APPLY verdict', async () => {
+  const root = tmpRoot();
+  const store = new Store(path.join(root, 'test.sqlite'));
+  const config = baseConfig(root);
+  const job = seed(store, 124, 'APPLY');
+  const file = store.getLatestResumeArtifactByJobId(job.id).manifest_path;
+  fs.writeFileSync(file, JSON.stringify({ ...JSON.parse(fs.readFileSync(file)), degraded_roles: ['cover_letter'] }));
+  const context = await launchBrowser(config, root);
+  try {
+    const page = await newPage(context);
+    await page.setContent(FORM_HTML);
+    const result = await prepareApplication({ page, job, profile, config, store, rootDir: root, logger: console });
+    assert.equal(result.report.canSubmit, false);
+    assert.match(result.report.blockers.join(' '), /fallback letter/);
+  } finally {
+    await context.close();
+    store.close();
+  }
+});
