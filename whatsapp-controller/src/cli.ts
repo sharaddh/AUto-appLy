@@ -68,6 +68,7 @@ async function cmdDoctor(): Promise<number> {
 
   if (config) {
     const secretSet = (v: string) => v.length >= 16 && !v.startsWith('replace_me');
+    add('Outbound delivery enabled', config.outboundEnabled, config.outboundEnabled ? 'enabled' : 'Disabled by WHATSAPP_OUTBOUND_ENABLED. Verify recipients before enabling.', true);
     add('WAHA_API_KEY set', secretSet(config.wahaApiKey), secretSet(config.wahaApiKey) ? 'set' : 'missing/placeholder — generate a long random secret', true);
     add('WAHA_WEBHOOK_SECRET set', secretSet(config.wahaWebhookSecret), secretSet(config.wahaWebhookSecret) ? 'set' : 'missing/placeholder — webhooks would be unauthenticated', true);
     add('WELLFOUND_API_KEY set', secretSet(config.wellfoundApiKey), secretSet(config.wellfoundApiKey) ? 'set' : 'missing/placeholder — /api/v1 fails closed', true);

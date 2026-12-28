@@ -13,6 +13,7 @@ export type ControllerConfig = {
   dailyReportTime: string;
   approvalTtlMinutes: number;
   outboundMaxRetries: number;
+  outboundEnabled: boolean;
   logLevel: string;
 
   wahaBaseUrl: string;
@@ -120,6 +121,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): ControllerConf
     dailyReportTime: parsed.DAILY_REPORT_TIME,
     approvalTtlMinutes: parsed.APPROVAL_TTL_MINUTES,
     outboundMaxRetries: parsed.OUTBOUND_MAX_RETRIES,
+    outboundEnabled: boolFromEnv(env.WHATSAPP_OUTBOUND_ENABLED ?? 'true'),
     logLevel: parsed.LOG_LEVEL,
     wahaBaseUrl: parsed.WAHA_BASE_URL.replace(/\/$/, ''),
     wahaApiKey: parsed.WAHA_API_KEY,

@@ -58,4 +58,4 @@ bash scripts/local.sh status
 bash scripts/local.sh stop
 ```
 
-The dashboard is at http://127.0.0.1:3141. The controller's /health checks SQLite. Its /ready endpoint returns HTTP 503 until the bridge responds and WhatsApp is paired. View service logs with `journalctl --user -u autoapply-dashboard -u autoapply-controller -u autoapply-engine`. Logs and browser profiles may contain personal data.
+The dashboard is at http://127.0.0.1:3141. The controller's /health checks SQLite. Its /ready endpoint returns HTTP 503 until the bridge responds, WhatsApp is paired and outbound messaging is enabled. View service logs with `journalctl --user -u autoapply-dashboard -u autoapply-controller -u autoapply-engine`. Logs and browser profiles may contain personal data.

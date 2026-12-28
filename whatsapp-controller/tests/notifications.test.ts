@@ -10,6 +10,23 @@ describe('notification queue', () => {
     await ctx.cleanup();
   });
 
+  it('preserves retries while unpaired and prevents two workers sending the same row', async () => {
+    ctx.waha.sessionStatus = 'SCAN_QR_CODE';
+    ctx.notifications.notifyAll('test.event', 'one copy', 'evt-offline');
+    expect(await ctx.notifications.processQueueOnce()).toEqual({ sent: 0, retried: 0, dead: 0 });
+    expect(ctx.store.dueNotifications(new Date(), 10)).toHaveLength(2);
+    ctx.waha.sessionStatus = 'WORKING';
+    await Promise.all([ctx.notifications.processQueueOnce(), ctx.notifications.processQueueOnce()]);
+    expect(ctx.waha.sent).toHaveLength(2);
+  });
+
+  it('does not queue or deliver messages when outbound is disabled', async () => {
+    ctx.config.outboundEnabled = false;
+    expect(ctx.notifications.notifyAll('test.event', 'dry run')).toBe(0);
+    expect(ctx.notifications.replyTo(ADMIN1, 'reply', 'test', '1')).toBe(false);
+    expect(ctx.store.dueNotifications(new Date(), 10)).toHaveLength(0);
+  });
+
   it('delivers to all recipients and persists SENT rows', async () => {
     ctx.notifications.notifyAll('test.event', 'hello recipients', 'evt-1');
     const r = await ctx.notifications.processQueueOnce();

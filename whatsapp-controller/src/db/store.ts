@@ -785,8 +785,9 @@ export class ControllerStore {
     }));
   }
 
-  markNotificationSending(id: number): void {
-    this.db.prepare("UPDATE outbound_notifications SET status = 'SENDING', updated_at = ? WHERE id = ?").run(nowIso(), id);
+  markNotificationSending(id: number, attempts: number): boolean {
+    return this.db.prepare(`UPDATE outbound_notifications SET status = 'SENDING', updated_at = ?
+      WHERE id = ? AND attempts = ? AND status IN ('QUEUED', 'RETRYING')`).run(nowIso(), id, attempts).changes === 1;
   }
 
   markNotificationSent(id: number, providerMessageId: string | null): void {
